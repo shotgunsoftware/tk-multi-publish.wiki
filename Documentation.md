@@ -1,1 +1,1 @@
-Todo: add documentation!
+We're working on the documentation as we speak & it will be coming soon. We'll make sure it's worth the wait!
