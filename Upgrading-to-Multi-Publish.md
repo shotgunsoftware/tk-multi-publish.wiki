@@ -18,8 +18,6 @@ These additional new apps are:
 
 With the release of this suite of apps, the engine specific publishing apps are now being deprecated.  Below you will find instructions on how to upgrade an existing config to use these new apps.
 
-# Steps to Upgrade
-
 To upgrade, you will need to do the following:
 
 ## Step 1 - Backup Existing Configuration
