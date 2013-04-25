@@ -1,3 +1,4 @@
+# .
 # Introduction
 
 Before Multi Publish, each engine had it's own bespoke publishing app which, in addition to publishing, would also typically include functionality such as Snapshot and Versioning tools.
