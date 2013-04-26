@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.2.2
+Various bug fixes and minor improvements.
+
+*Details:*
+- Now uses generic tank QT paths, allowing it to work both in pyside and pyqt
+- Better display of task header when the task is provided via the context
+- added additional metadata to command handling
+- added a check in the nuke write node hook to ensure render path is not locked
+
 # v0.2.1
 Configuration changes - the primary output is no longer stored in a dictionary.
 
@@ -11,6 +20,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
