@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.2.4
+Fixed app manifest to correctly allow a null value to be used as the secondary_output.publish_template setting
+
 # v0.2.3
 Fixed various issues stopping Publish app from working with PyQt
 
@@ -23,7 +26,6 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
-
 
 
 
