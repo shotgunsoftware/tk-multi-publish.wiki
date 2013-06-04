@@ -98,7 +98,9 @@ Finally, you should ensure that the core and all other apps are up-to-date as th
 
 To do this for the Shot environment you would run the tank update command:
 
+```
    > tank Project XYZ updates
+```
     
 ## Step 6 - Test!
 
