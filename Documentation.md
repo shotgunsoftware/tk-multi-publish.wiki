@@ -1,6 +1,6 @@
 We're still working on the documentation as we speak & it will be coming soon. We'll make sure it's worth the wait!
 
-# Upgrading from an old Publishing App to Multi Publish
+# Upgrading your Setup to use Multi Publish
 
 Before Multi Publish, each engine had it's own bespoke publishing app which, in addition to publishing, would also typically include functionality such as Snapshot and Versioning tools.
 
