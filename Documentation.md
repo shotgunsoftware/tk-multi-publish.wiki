@@ -23,16 +23,20 @@ It’s advised that you back up your current configuration before upgrading to M
 
 To backup your current configuration, just make a copy of the directory:
 
-    /my_project_root/tank/config
+```
+/my_project_root/tank/config
+```
 
 ## Step 2 - Install New Apps
 
 Use the tank command to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment** in project XYZ, run the following commands:
 
-    tank Project XYZ install_app Shot tk-nuke tk-multi-publish
-    tank Project XYZ install_app Shot tk-nuke tk-multi-snapshot
-    tank Project XYZ install_app Shot tk-nuke tk-multi-workfiles
-    tank Project XYZ install_app Shot tk-nuke tk-nuke-writenode
+```
+> tank Project XYZ install_app Shot tk-nuke tk-multi-publish
+> tank Project XYZ install_app Shot tk-nuke tk-multi-snapshot
+> tank Project XYZ install_app Shot tk-nuke tk-multi-workfiles
+> tank Project XYZ install_app Shot tk-nuke tk-nuke-writenode
+```
 
 Enter any settings that aren’t provided as defaults where prompted, typically these will be the templates required by the different apps.
 
@@ -44,23 +48,28 @@ To update/edit settings:
 
 1. Open the environment configuration in a text editor.  For the **Shot environment** you would open: 
 
-        /my_project_root/tank/config/env/shot.yml
+```
+/my_project_root/tank/config/env/shot.yml
+```
 
 2. Find the entry for the app in the correct engine.  For example, if you have just installed `tk-multi-publish` into the `tk-nuke` engine then you should look for the entry:
 	
-        engines:
-          ...
-          tk-nuke:
-            apps:
-              ...
-              tk-multi-publish:
-                ...
+```
+engines:
+  ...
+  tk-nuke:
+    apps:
+      ...
+      tk-multi-publish:
+        ...
+```
 
 3. Edit the settings as required.  If you need to, you can refer to the settings for your old publish app which will still be installed at this stage.
 
 ### Nuke - Tank Write Node
 To support publishing of Tank Write Nodes in Nuke, it is necessary to modify the default settings for `tk-multi-publish`.  To do this, change the `secondary_outputs` setting to:
 
+```yaml
     secondary_outputs:
     - description: 'Render output from Tank write nodes'
       display_group: Renders
@@ -72,6 +81,7 @@ To support publishing of Tank Write Nodes in Nuke, it is necessary to modify the
       scene_item_type: write_node
       selected: false
       tank_type: 'Rendered Image'
+```
 
 If you have defined additional Tank Write Node profiles in your `tk-nuke-publish` settings, you should also ensure that these are copied across to the new `tk-nuke-writenode` app's settings.  
 
