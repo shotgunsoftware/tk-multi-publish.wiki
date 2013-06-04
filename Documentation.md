@@ -8,9 +8,9 @@ Multi Publish provides much more powerful and flexible publishing functionality 
 
 These additional new apps are:
 
-* **Multi Snapshot (tk-multi-snapshot)** - with this app you can create local snapshots/backups of your work   files.  Using the Snapshot history tool you can then easily restore from a previous snapshot
-* **Multi Work Files (tk-multi-workfiles)** - with this app you can save any file as a new work file and easily manage the version of an open work file.  Additionally it also provides the new Work File Manager which lets you change your work area/context and open/manage publishes and work files.
-* For Nuke, the Tank Write Node has been split out from the Nuke Publish App into it’s own app ( **tk-nuke-writenode** ).
+* **Multi Snapshot (`tk-multi-snapshot`)** - with this app you can create local snapshots/backups of your work   files.  Using the Snapshot history tool you can then easily restore from a previous snapshot
+* **Multi Work Files (`tk-multi-workfiles`)** - with this app you can save any file as a new work file and easily manage the version of an open work file.  Additionally it also provides the new Work File Manager which lets you change your work area/context and open/manage publishes and work files.
+* For Nuke, the Tank Write Node has been split out from the Nuke Publish App into it’s own app (`tk-nuke-writenode`).
 
 **_Note! Because the Tank Write Node provides a Nuke Gizmo, it isn’t valid to have both tk-nuke-publish and Multi Publish + tk-nuke-writenode installed together._**
 
