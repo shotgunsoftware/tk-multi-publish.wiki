@@ -27,15 +27,12 @@ To backup your current configuration, just make a copy of the directory:
 
 ## Step 2 - Install New Apps
 
-Use `/my_studio_root/tank/install/core/scripts/install_app.py` to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment**, run the following commands:
+Use the tank command to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment** in project XYZ, run the following commands:
 
-    cd /my_studio_root/tank/install/core/scripts
-    python install_app.py /my_project_root Shot tk-nuke tk-multi-publish
-    python install_app.py /my_project_root Shot tk-nuke tk-multi-snapshot
-    python install_app.py /my_project_root Shot tk-nuke tk-multi-workfiles
-    python install_app.py /my_project_root Shot tk-nuke tk-nuke-writenode
-
-(Using your studio and project roots respectively)
+    tank Project XYZ install_app Shot tk-nuke tk-multi-publish
+    tank Project XYZ install_app Shot tk-nuke tk-multi-snapshot
+    tank Project XYZ install_app Shot tk-nuke tk-multi-workfiles
+    tank Project XYZ install_app Shot tk-nuke tk-nuke-writenode
 
 Enter any settings that aren’t provided as defaults where prompted, typically these will be the templates required by the different apps.
 
@@ -99,13 +96,10 @@ To do this:
 
 Finally, you should ensure that the core and all other apps are up-to-date as there have been a few changes in order for everything to work correctly.
 
-To do this for the Shot environment you would run the following commands:
+To do this for the Shot environment you would run the tank update command:
 
-    cd /my_studio_root/tank/install/core/scripts
-    python check_for_platform_updates.py /my_studio_root
-    python check_for_updates.py /my_project_root Shot
-
+   > tank Project XYZ updates
+    
 ## Step 6 - Test!
 
 You are now set up and ready to go with the new Multi Publish pipeline - if you have any problems please contact Tank support.
-
