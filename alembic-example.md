@@ -11,7 +11,7 @@ The following steps detail how to setup the configuration and customize the vari
 
 # Prerequisites
 
-As we’re going to be publishing Alembic Cache files from Maya we need to make sure that the AbcExport plug-in is loaded via the plug-in manager.
+As we're going to be publishing Alembic Cache files from Maya we need to make sure that the AbcExport plug-in is loaded via the plug-in manager.
 
 You will also need a Shot scene with some grouped meshes to be published.
 
@@ -55,9 +55,9 @@ For this example, we will modify the app name and display name to be `tk-multi-p
         template_work: maya_shot_work
 ```
 
-Note: We’ll be changing some of these settings but for the full reference take a look at [link].
+Note: We'll be changing some of these settings but for the full reference take a look at [link].
 
-Save the config and then reload the engines and apps in Maya {see here}.  You’ll now have a new entry in the Tank menu:
+Save the config and then reload the engines and apps in Maya {see here}.  You'll now have a new entry in the Tank menu:
 
 {image}
 
@@ -123,13 +123,13 @@ class ScanSceneHook(Hook):
         return items
 ```
 
-You’ll notice that when it adds an item to the list, it specifies the type: `mesh_group`:
+You'll notice that when it adds an item to the list, it specifies the type: `mesh_group`:
 
 ```
 items.append({"type":"mesh_group", "name":grp})
 ```
 
-This type is used by the app to associate outputs with each item which you’ll see in a minute - remember this though as it’s quite important!
+This type is used by the app to associate outputs with each item which you'll see in a minute - remember this though as it's quite important!
 
 ---FOLD---
 Click to see the full source for the scan hook
@@ -203,11 +203,11 @@ class ScanSceneHook(Hook):
 ```
 ---FOLD---
 
-Ok, so you’ve now told the app how to find references from the scene.  The next step is to tell it what outputs are available for these references.
+Ok, so you've now told the app how to find references from the scene.  The next step is to tell it what outputs are available for these references.
 
 # Step 3 - Define the outputs
 
-The Multi-publish app has two types of output: Primary and Secondary.  Typically the Primary output is used to represent your scene file - there can only be a single ‘Primary’ output.  Any additional things to be published are represented as Secondary outputs and you can define as many of these as you need.
+The Multi-publish app has two types of output: Primary and Secondary.  Typically the Primary output is used to represent your scene file - there can only be a single `Primary` output.  Any additional things to be published are represented as Secondary outputs and you can define as many of these as you need.
 
 In the main UI, the Primary output is always at the top with all secondary outputs listed on the left.
 
@@ -215,7 +215,7 @@ In the main UI, the Primary output is always at the top with all secondary outpu
 
 For this example, we will be defining a new Alembic Cache secondary output for the referenced models in your scene.  To do this, edit the `secondary_outputs` setting in your `tk-multi-publish-alembic` configuration.
 
-Lets fill in some details and then we’ll walk through the important bits:
+Lets fill in some details and then we'll walk through the important bits:
 
 ```.yml
 ...
@@ -239,23 +239,23 @@ The settings you need to care about for this example are:
 
 `name: alembic_cache`
 
-The name should be unique across all outputs and can’t be `primary` as this is reserved for the primary output.  You’ll use this name used later when you are doing the actual publishing...
+The name should be unique across all outputs and can't be `primary` as this is reserved for the primary output.  You'll use this name used later when you are doing the actual publishing...
 
 `scene_item_type: mesh_group`
 
-Remember the type you returned for each item in the scan scene hook back in Step 2?  By setting the `scene_item_type` in the output to the same type we’re telling the app that for all items of type `mesh_group` we want to publish an ‘Alembic Cache` output for it.
+Remember the type you returned for each item in the scan scene hook back in Step 2?  By setting the `scene_item_type` in the output to the same type we're telling the app that for all items of type `mesh_group` we want to publish an ‘Alembic Cache` output for it.
 
 Tip: This mechanism allows you to associate multiple different outputs with a single item type so if you want to add another output later, for example OBJ export, you can do this without having to modify the scan hook again.
 
 `publish_template: maya_shot_mesh_alembic_cache`
 
-This setting allows you to specify a template to be used for the published Alembic Cache files.  You’ll have access to this when you do the publish.
+This setting allows you to specify a template to be used for the published Alembic Cache files.  You'll have access to this when you do the publish.
 
 Take a look at this doc [link] for lots of useful information on how to configure templates.
 
 `tank_type: Alembic Cache`
 
-This is the unique type that will be used when registering your Alembic Cache files in Shotgun.  Again, you’ll have access to this when you do the publish.
+This is the unique type that will be used when registering your Alembic Cache files in Shotgun.  Again, you'll have access to this when you do the publish.
 
 icon
 
@@ -269,7 +269,7 @@ So lets see what this looks like.  Save the config, reload the app in Maya, open
 
 {screen shot}
 
-Don’t click Publish just yet as we need to add the code that exports the Alembic Cache files and registers them with Shotgun.
+Don't click Publish just yet as we need to add the code that exports the Alembic Cache files and registers them with Shotgun.
 
 # Step 4 - Pre-Publish Validation
 
@@ -277,7 +277,7 @@ Publishing is split into three stages: Pre-Publish, Publish and Post-Publish.  T
 
 As with scanning the scene, Pre-Publish is implemented via a hook which is defined in the app configuration by the `hook_secondary_pre_publish` setting.
 
-Follow the instructions in ‘Step 2’ to copy the default hook `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/secondary_pre_publish_tk-maya.py` to your configuration hooks directory and rename it to `alembic_example_secondary_pre_publish.py`.  Then edit the setting in the configuration to:
+Follow the instructions in `Step 2` to copy the default hook `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/secondary_pre_publish_tk-maya.py` to your configuration hooks directory and rename it to `alembic_example_secondary_pre_publish.py`.  Then edit the setting in the configuration to:
 
 ```
 hook_secondary_pre_publish: alembic_example_secondary_pre_publish
@@ -285,7 +285,7 @@ hook_secondary_pre_publish: alembic_example_secondary_pre_publish
 
 The app will now use your version of the Pre-Publish hook so go ahead and open it up.
 
-The hook takes a list of tasks as it’s main input:
+The hook takes a list of tasks as it's main input:
 
 ```
     def execute(self, tasks, work_template, progress_cb, **kwargs):
@@ -296,9 +296,9 @@ This list is based on the users selection from the UI so it only contains things
 
 Each task is a dictionary containing an item and an output.  The item is the one returned from the scan scene hook back in Step 2.  The output contains the name, publish_template and tank_type we configured for the Secondary output in Step 3.
 
-The default implementation for this hook just provides a scaffold to iterate over all the tasks selected by the user and reports an error if it doesn’t know how to handle an output.
+The default implementation for this hook just provides a scaffold to iterate over all the tasks selected by the user and reports an error if it doesn't know how to handle an output.
 
-Because the user might have deleted or modified the group returned by the scan scene hook, we’re going to extend this implementation to make sure they haven’t and that everything is ready to be published.
+Because the user might have deleted or modified the group returned by the scan scene hook, we're going to extend this implementation to make sure they haven't and that everything is ready to be published.
 
 To do this, first replace:
 
@@ -342,7 +342,7 @@ Any problems it finds are returned so that the user is given an opportunity to f
 
 # Step 5 - Publish
 
-The Publish stage is where we’re going to export the Alembic Cache file to the publish path and then register it with Shotgun.  For this example this is also the final thing we need to do.
+The Publish stage is where we're going to export the Alembic Cache file to the publish path and then register it with Shotgun.  For this example this is also the final thing we need to do.
 
 Publishing is also implemented via a hook which is defined in the app configuration by the `hook_secondary_publish` setting.
 
@@ -428,4 +428,4 @@ You are now ready to publish Alembic Caches for referenced Assets in a Shot scen
 
 Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.
 
-Make sure the Alembic Cache items found by your custom scan hook are selected in the UI, add a comment and hit ‘Publish’.  The app will first validate that the references are valid using your new pre publish hook.  If everything is ok it will then export Alembic Caches and register them as Shotgun published files using your new publish hook!
+Make sure the Alembic Cache items found by your custom scan hook are selected in the UI, add a comment and hit `Publish`.  The app will first validate that the references are valid using your new pre publish hook.  If everything is ok it will then export Alembic Caches and register them as Shotgun published files using your new publish hook!
