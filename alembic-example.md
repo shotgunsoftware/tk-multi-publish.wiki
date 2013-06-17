@@ -29,6 +29,8 @@ engines:
         ...
 ```
 
+
+
 Tip: If you want to experiment with a new configuration for an app you can duplicate the entry in the environment and call it something different.  Many apps also support a separate display name to help differentiate them in the Tank Menu.
 
 For this example, we will modify the app name and display name to be `tk-multi-publish-alembic-example` and `Publish Alembic Example` respectively.  The initial configuration should now look like:
@@ -243,7 +245,7 @@ The name should be unique across all outputs and can't be `primary` as this is r
 
 `scene_item_type: mesh_group`
 
-Remember the type you returned for each item in the scan scene hook back in Step 2?  By setting the `scene_item_type` in the output to the same type we're telling the app that for all items of type `mesh_group` we want to publish an ‘Alembic Cache` output for it.
+Remember the type you returned for each item in the scan scene hook back in Step 2?  By setting the `scene_item_type` in the output to the same type we're telling the app that for all items of type `mesh_group` we want to publish an `Alembic Cache` output for it.
 
 Tip: This mechanism allows you to associate multiple different outputs with a single item type so if you want to add another output later, for example OBJ export, you can do this without having to modify the scan hook again.
 
