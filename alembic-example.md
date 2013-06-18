@@ -54,23 +54,24 @@ For this example, modify the app name and display name to be `tk-multi-publish-a
 
 You'll be changing some of these settings but for the full reference take a look at the Multi Publish documentation.
 
-Save the config and then reload the engines and apps in Maya.  You’ll now have a new entry in the Tank menu:
-
-{image}
-
+Save the config and then reload the engines and apps in Maya.  You’ll now have a new `Publish Alembic Example` entry in the main menu.
 
 # Step 2 - Scan the Scene
 
 The first thing the app does is scan the scene for things to publish.  To do this, it uses the hook specified by the `hook_scan_scene` setting.  The default implementation just looks for the scene itself.  Using this as a starting point, you are going to extend it to additionally find the referenced assets from the scene.
 
-Instructions on how to work with hooks can be found [here] but to quickly summarize, you need to do the following:
+Full instructions on how to work with hooks can be found here:
 
-Locate the default implementation - this can be found in `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/scan_scene_tk-maya.py`.
-Copy this hook to the hooks directory in your current pipeline configuration, e.g. `<pc_root>/config/hooks`
-Rename it to something unique, e.g. `alembic_example_scan_scene.py`
-Update the `hook_scan_scene` setting to use this hook: `hook_scan_scene: alembic_example_scan_scene`
+LINKBOX_DOC:11:Administering and Configuring Tank 
 
-The app will now use your version of the scan scene hook so now we are ready to modify it.  Go ahead and open it up.
+But to quickly summarize, you need to do the following:
+
+* Locate the default implementation - this can be found in `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/scan_scene_tk-maya.py`.
+* Copy this hook to the hooks directory in your current pipeline configuration, e.g. `<pc_root>/config/hooks`
+* Rename it to something unique, e.g. `alembic_example_scan_scene.py`
+* Update the `hook_scan_scene` setting to use this hook: `hook_scan_scene: alembic_example_scan_scene`
+
+The app will now use your version of the scan scene hook so go ahead and open it up.
 
 The default hook is pretty simple:
 
