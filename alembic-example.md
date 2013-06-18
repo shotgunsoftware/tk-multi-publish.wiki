@@ -508,37 +508,37 @@ def _publish_alembic_cache_for_item(self, item, output, primary_publish_path, sg
 First, it uses the work_template to extract a dictionary of fields from the current scene path:
 
 ```python
-        scene_path = os.path.abspath(cmds.file(query=True, sn=True))
-        fields = work_template.get_fields(scene_path)
-        publish_version = fields["version"]
+scene_path = os.path.abspath(cmds.file(query=True, sn=True))
+fields = work_template.get_fields(scene_path)
+publish_version = fields["version"]
 ```        
 
 Next, it adds in some additional fields and then builds the publish path to use for the Alembic Cache file:
 
 ```python
-        fields["TankType"] = tank_type
-        fields["grp_name"] = group_name
+fields["TankType"] = tank_type
+fields["grp_name"] = group_name
 
-        publish_path = publish_template.apply_fields(fields)
+publish_path = publish_template.apply_fields(fields)
 ```
 
 Using this path, it then uses the Alembic Cache export command `AbcExport` to export the group to the publish path:
 
 ```python      
-        frame_start = int(cmds.playbackOptions(q=True, min=True))
-        frame_end = int(cmds.playbackOptions(q=True, max=True))
-        abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
-        try:
-            self.parent.debug("Executing command: %s" % abc_export_cmd)
-            mel.eval(abc_export_cmd)
-        except Exception, e:
-            raise TankError("Failed to export Alembic Cache: %s" % e)
+frame_start = int(cmds.playbackOptions(q=True, min=True))
+frame_end = int(cmds.playbackOptions(q=True, max=True))
+abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
+try:
+    self.parent.debug("Executing command: %s" % abc_export_cmd)
+    mel.eval(abc_export_cmd)
+except Exception, e:
+    raise TankError("Failed to export Alembic Cache: %s" % e)
 ```
 
 Finally, it registers the published Alembic Cache file with Shotgun:
 
 ```python
-        self._register_publish(publish_path, ...
+self._register_publish(publish_path, ...
 ```
 
 ---FOLD---
