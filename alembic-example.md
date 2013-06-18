@@ -18,7 +18,7 @@ As well as adding the app to the environment, this will also download it from th
 
 Once installed, open the Shot_Step environment, typically found at `<pipeline_configuration_root>/config/env/Shot_Step.yml` and locate the entry for the `tk-multi-publish` app under the `tk-maya` engine that you want to modify:
 
-```.yml
+```yaml
 engines:
   tk-maya:
     apps:
@@ -30,7 +30,7 @@ _Tip: If you want to experiment with a new configuration for an app you can dupl
 
 For this example, modify the app name and display name to be `tk-multi-publish-alembic-example` and `Publish Alembic Example` respectively.  The initial configuration should now look like:
 
-```.yml
+```yaml
       tk-multi-publish-alembic-example:
         display_name: Publish Alembic Example
         hook_copy_file: default
@@ -64,7 +64,7 @@ Full instructions on how to work with hooks can be found here:
 
 LINKBOX_DOC:11:Administering and Configuring Tank 
 
-But to quickly summarize, you need to do the following:
+To quickly summarize, you need to do the following:
 
 * Locate the default implementation - this can be found in `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/scan_scene_tk-maya.py`.
 * Copy this hook to the hooks directory in your current pipeline configuration, e.g. `<pc_root>/config/hooks`
@@ -74,8 +74,7 @@ But to quickly summarize, you need to do the following:
 The app will now use your version of the scan scene hook so go ahead and open it up.
 
 ---FOLD---
-The default hook is pretty simple:
-
+The default hook is pretty simple.
 ```python
 class ScanSceneHook(Hook):
     def execute(self, **kwargs):
@@ -96,11 +95,78 @@ class ScanSceneHook(Hook):
 ```
 ---FOLD---
 
-The hook returns a list of items that it finds from the scene - currently it just finds the scene itself so let's go ahead and extend it so that it also finds all top level groups that contain one or more meshes:
+The hook returns a list of items that it finds from the scene - currently it just finds the scene itself so let's go ahead and extend it so that it also finds all top level groups that contain one or more meshes.  To do this, add the following:
 
+```python
+...
+
+# look for root level groups that have meshes as children:
+for grp in cmds.ls(assemblies=True, long=True):
+    if cmds.ls(grp, dag=True, type="mesh"):
+        # include this group as a 'mesh_group' type
+        items.append({"type":"mesh_group", "name":grp})
+
+...
 ```
+
+You'll notice that when it adds an item to the list, it specifies the type: `mesh_group`:
+
+```python
+items.append({"type":"mesh_group", "name":grp})
+```
+
+You'll see in a minute how the `type` is used by the app to associate outputs with each item - remember this as it's quite important!
+
+
+---FOLD---
+This is the complete version of `alembic_example_scan_scene.py`
+```python
+import os
+import maya.cmds as cmds
+
+import tank
+from tank import Hook
+from tank import TankError
+
 class ScanSceneHook(Hook):
+    """
+    Hook to scan scene for items to publish
+    """
+    
     def execute(self, **kwargs):
+        """
+        Main hook entry point
+        :returns:       A list of any items that were found to be published.  
+                        Each item in the list should be a dictionary containing 
+                        the following keys:
+                        {
+                            type:   String
+                                    This should match a scene_item_type defined in
+                                    one of the outputs in the configuration and is 
+                                    used to determine the outputs that should be 
+                                    published for the item
+                                    
+                            name:   String
+                                    Name to use for the item in the UI
+                            
+                            description:    String
+                                            Description of the item to use in the UI
+                                            
+                            selected:       Bool
+                                            Initial selected state of item in the UI.  
+                                            Items are selected by default.
+                                            
+                            required:       Bool
+                                            Required state of item in the UI.  If True then
+                                            item will not be deselectable.  Items are not
+                                            required by default.
+                                            
+                            other_params:   Dictionary
+                                            Optional dictionary that will be passed to the
+                                            pre-publish and publish hooks
+                        }
+        """   
+                
         items = []
         
         # get the main scene:
@@ -122,30 +188,27 @@ class ScanSceneHook(Hook):
 
         return items
 ```
+---FOLD---
 
-You'll notice that when it adds an item to the list, it specifies the type: `mesh_group`:
-
-```
-items.append({"type":"mesh_group", "name":grp})
-```
-
-This type is used by the app to associate outputs with each item which you'll see in a minute - remember this though as it's quite important!
-
-Ok, so you've now told the app how to find references from the scene.  The next step is to tell it what outputs are available for these references.
+Now you've told the app how to find mesh groups in the scene, the next step is to tell it what outputs are available for these groups...
 
 # Step 3 - Define the outputs
 
-The Multi-publish app has two types of output: Primary and Secondary.  Typically the Primary output is used to represent your scene file - there can only be a single `Primary` output.  Any additional things to be published are represented as Secondary outputs and you can define as many of these as you need.
+The Multi Publish app has two types of output:  
+* `Primary` - Typically the Primary output is used to represent your scene file - there can only be a single Primary output.  
+* `Secondary` - Any additional things to be published are represented as Secondary outputs.  You can define as many of these as you need.
 
-In the main UI, the Primary output is always at the top with all secondary outputs listed on the left.
+These different outputs are represented in different areas of the main interface:
 
-{screenshot}
+<center>
+<img src='images/alembic_outputs.png' class='drop-shadow'>
+</center>
 
 For this example, we will be defining a new Alembic Cache secondary output for the referenced models in your scene.  To do this, edit the `secondary_outputs` setting in your `tk-multi-publish-alembic` configuration.
 
 Lets fill in some details and then we'll walk through the important bits:
 
-```.yml
+```yaml
 ...
 secondary_outputs:
 - description: 'Publish Alembic Cache data for the model'
