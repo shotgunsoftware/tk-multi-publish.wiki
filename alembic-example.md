@@ -71,31 +71,9 @@ To quickly summarize, you need to do the following:
 * Rename it to something unique, e.g. `alembic_example_scan_scene.py`
 * Update the `hook_scan_scene` setting to use this hook: `hook_scan_scene: alembic_example_scan_scene`
 
-The app will now use your version of the scan scene hook so go ahead and open it up.
+The app will now use your version of the scan scene hook so go ahead and open it up.  
 
----FOLD---
-The default hook is pretty simple.
-```python
-class ScanSceneHook(Hook):
-    def execute(self, **kwargs):
-        items = []
-        
-        # get the main scene:
-        scene_name = cmds.file(query=True, sn=True)
-        if not scene_name:
-            raise TankError("Please Save your file before Publishing")
-        
-        scene_path = os.path.abspath(scene_name)
-        name = os.path.basename(scene_path)
-
-        # create the primary item - this will match the primary output 'scene_item_type':            
-        items.append({"type": "work_file", "name": name})
-
-        return items
-```
----FOLD---
-
-The hook returns a list of items that it finds from the scene - currently it just finds the scene itself so let's go ahead and extend it so that it also finds all top level groups that contain one or more meshes.  To do this, add the following:
+The hook returns a list of items that it finds from the scene - the default implementation just finds the scene itself so let's extend it so that it also finds all top level groups that contain one or more meshes.  To do this, add the following code at the end of the execute method:
 
 ```python
 ...
@@ -115,7 +93,7 @@ You'll notice that when it adds an item to the list, it specifies the type: `mes
 items.append({"type":"mesh_group", "name":grp})
 ```
 
-You'll see in a minute how the `type` is used by the app to associate outputs with each item - remember this as it's quite important!
+You'll see in a minute how this `type` is used by the app to associate outputs with each item - remember this as it's quite important!
 
 
 ---FOLD---
@@ -198,13 +176,13 @@ The Multi Publish app has two types of output:
 * `Primary` - Typically the Primary output is used to represent your scene file - there can only be a single Primary output.  
 * `Secondary` - Any additional things to be published are represented as Secondary outputs.  You can define as many of these as you need.
 
-These different outputs are represented in different areas of the main interface:
+These are represented in different areas of the main interface:
 
 <center>
-<img src='images/alembic_outputs.png' class='drop-shadow'>
+<img src='images/ae_outputs.png' class='drop-shadow'>
 </center>
 
-For this example, we will be defining a new Alembic Cache secondary output for the referenced models in your scene.  To do this, edit the `secondary_outputs` setting in your `tk-multi-publish-alembic` configuration.
+This example defines a new Alembic Cache secondary output for all top-level mesh groups within the scene.  To do this, edit the `secondary_outputs` setting in your `tk-multi-publish-alembic` configuration.
 
 Lets fill in some details and then we'll walk through the important bits:
 
@@ -212,65 +190,98 @@ Lets fill in some details and then we'll walk through the important bits:
 ...
 secondary_outputs:
 - description: 'Publish Alembic Cache data for the model'
-   display_group: Caches
-   display_name: Alembic Cache
-   icon: ''
-   name: alembic_cache
-   publish_template: maya_shot_mesh_alembic_cache
-   required: false
-   scene_item_type: mesh_group
-   selected: false
-   tank_type: 'Alembic Cache'
+  display_group: Caches
+  display_name: Alembic Cache
+  icon: 'icons/alembic_output.png'
+  name: alembic_cache
+  publish_template: maya_shot_mesh_alembic_cache
+  required: false
+  scene_item_type: mesh_group
+  selected: false
+  tank_type: 'Alembic Cache'
 ...
 ```
 
-Most of these are self explanatory but for full details please see the reference documentation [here].
+Most of these are self explanatory but for full details please see the Multi Publish reference documentation.
 
 The settings you need to care about for this example are:
 
-`name: alembic_cache`
+```yaml
+name: alembic_cache
+```
 
 The name should be unique across all outputs and can't be `primary` as this is reserved for the primary output.  You'll use this name used later when you are doing the actual publishing...
 
-`scene_item_type: mesh_group`
+```yaml
+scene_item_type: mesh_group
+```
 
-Remember the type you returned for each item in the scan scene hook back in Step 2?  By setting the `scene_item_type` in the output to the same type we're telling the app that for all items of type `mesh_group` we want to publish an `Alembic Cache` output for it.
+Remember the type returned for each item in the scan scene hook back in Step 2?  Setting the `scene_item_type` in the output to the same type tells the app that for all items of type `mesh_group` we want to publish an `Alembic Cache` output for it.
 
-Tip: This mechanism allows you to associate multiple different outputs with a single item type so if you want to add another output later, for example OBJ export, you can do this without having to modify the scan hook again.
+_Tip: This mechanism allows the association of multiple different outputs with a single item type so if you want to add another output later, for example OBJ export, you can do this without having to modify the scan hook again._
 
-`publish_template: maya_shot_mesh_alembic_cache`
+```yaml
+publish_template: maya_shot_mesh_alembic_cache
+```
 
 This setting allows you to specify a template to be used for the published Alembic Cache files.  You'll have access to this when you do the publish.
 
-Take a look at this doc [link] for lots of useful information on how to configure templates.
+LINKBOX_DOC:4:Take a look at this doc for lots of useful information on how to configure templates.
 
-`tank_type: Alembic Cache`
-
-This is the unique type that will be used when registering your Alembic Cache files in Shotgun.  Again, you'll have access to this when you do the publish.
-
-icon
-
-If you want to be really daring you can specify an icon to use for the output in the UI.  To do this, specify an icon in the icon setting, e.g.:
+For this example, the following template has been used:
+  
+```yaml
+# excerpt from templates.yml
+keys:
+    ...
+    grp_name:
+        type: str
+        
+paths:        
+    ...
+    maya_shot_mesh_alembic_cache: sequences/{Sequence}/{Shot}/{Step}/publish/maya/{name}[_{grp_name}].v{version}.abc
 ```
-icon: icons/alembic_publish.png
+
+If you are using the default config you can add this to your `templates.yml` file.  Otherwise you may have to tweak the template and/or hooks to work correctly.  
+
+```yaml
+tank_type: Alembic Cache
 ```
-The app will look for the icon relative to the configuration directory.  An example icon is included here [LINK].
 
-So lets see what this looks like.  Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.  If everything has gone to plan, you should see some Secondary Publishes listed in the UI!
+This is the unique publish type that will be used when registering your Alembic Cache files in Shotgun.  Again, you'll have access to this when you do the publish.
 
-{screen shot}
+```
+icon: 'icons/alembic_output.png'
+```
 
-Don't click Publish just yet as we need to add the code that exports the Alembic Cache files and registers them with Shotgun.
+This is the icon the app will use to represent outputs of this new type.  Save this icon:
+
+<img src='images/alembic_publish.png' class='drop-shadow'>
+
+to your configuration's 'icons' directory, e.g. `<root>/config/icons/alembic_output.png`
+
+So lets see what this looks like.  Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.  If everything has gone to plan, you will now find some Secondary Publishes listed in the UI!
+
+<center>
+<img src='images/ae_alembic_outputs.png' class='drop-shadow'>
+</center>
+
+Don't click Publish just yet as you still need to add the code that exports the Alembic Cache files and registers them with Shotgun.
 
 # Step 4 - Pre-Publish Validation
 
-Publishing is split into three stages: Pre-Publish, Publish and Post-Publish.  The first of these, Pre-Publish, allows you to do any validation of the items to be published and report any issues back to the user.
+Publishing is split into three stages: 
+* Pre-Publish
+* Publish
+* Post-Publish.  
+
+The first of these, Pre-Publish, allows you to do any validation of the items to be published and report any issues back to the user.
 
 As with scanning the scene, Pre-Publish is implemented via a hook which is defined in the app configuration by the `hook_secondary_pre_publish` setting.
 
 Follow the instructions in `Step 2` to copy the default hook `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/secondary_pre_publish_tk-maya.py` to your configuration hooks directory and rename it to `alembic_example_secondary_pre_publish.py`.  Then edit the setting in the configuration to:
 
-```
+```yaml
 hook_secondary_pre_publish: alembic_example_secondary_pre_publish
 ```
 
@@ -278,9 +289,9 @@ The app will now use your version of the Pre-Publish hook so go ahead and open i
 
 The hook takes a list of tasks as it's main input:
 
-```
-    def execute(self, tasks, work_template, progress_cb, **kwargs):
-	...
+```python
+def execute(self, tasks, work_template, progress_cb, **kwargs):
+...
 ```
 
 This list is based on the users selection from the UI so it only contains things they have selected to be published:
@@ -289,57 +300,174 @@ Each task is a dictionary containing an item and an output.  The item is the one
 
 The default implementation for this hook just provides a scaffold to iterate over all the tasks selected by the user and reports an error if it doesn't know how to handle an output.
 
-Because the user might have deleted or modified the group returned by the scan scene hook, we're going to extend this implementation to make sure they haven't and that everything is ready to be published.
+The user might have deleted or modified the group returned by the scan scene hook so this implementation needs to be extended to make sure they haven't and that everything is ready to be published.
 
 To do this, first replace:
 
-```
-            # pre-publish item here, e.g.
-            #if output["name"] == "foo":
-            #    ...
-            #else:
-            # don't know how to publish this output types!
-            errors.append("Don't know how to publish this item!")
+```python
+# pre-publish item here, e.g.
+#if output["name"] == "foo":
+#    ...
+#else:
+# don't know how to publish this output types!
+errors.append("Don't know how to publish this item!")
 ```
 
 with
 
-```
-            # pre-publish alembic_cache output
-            if output["name"] == "alembic_cache":
-		errors.extend(self._validate_item_for_alembic_cache_publish(item))
-            else:
-            	# don't know how to publish this output types!
-            	errors.append("Don't know how to publish this item!")
+```python
+# pre-publish alembic_cache output
+if output["name"] == "alembic_cache":
+    errors.extend(self._validate_item_for_alembic_cache_publish(item))
+else:
+	# don't know how to publish this output types!
+	errors.append("Don't know how to publish this item!")
 ```
 
 Then add a new validation method to the `PrePublishHook` class:
 
+```python
+def _validate_item_for_alembic_cache_publish(self, item):
+    """
+    Validate that the item is valid to be exported 
+    to an alembic cache
+    """
+    errors = []
+    # check that the group still exists:
+    if not cmds.objExists(item["name"]):
+        errors.append("This group couldn't be found in the scene!")
+        
+    # and that it still contains meshes:
+    elif not cmds.ls(item["name"], dag=True, type="mesh"):
+        errors.append("This group doesn't appear to contain any meshes!")
+        
+    # finally return any errors
+    return errors
 ```
+
+Any problems it finds are returned so that the user is given an opportunity to fix them before publishing.
+
+---FOLD---
+This is the complete version of `alembic_example_secondary_pre_publish.py`
+```python
+import os
+import maya.cmds as cmds
+
+import tank
+from tank import Hook
+from tank import TankError
+
+class PrePublishHook(Hook):
+    """
+    Single hook that implements pre-publish functionality
+    """
+    def execute(self, tasks, work_template, progress_cb, **kwargs):
+        """
+        Main hook entry point
+        :tasks:         List of tasks to be pre-published.  Each task is be a 
+                        dictionary containing the following keys:
+                        {   
+                            item:   Dictionary
+                                    This is the item returned by the scan hook 
+                                    {   
+                                        name:           String
+                                        description:    String
+                                        type:           String
+                                        other_params:   Dictionary
+                                    }
+                                   
+                            output: Dictionary
+                                    This is the output as defined in the configuration - the 
+                                    primary output will always be named 'primary' 
+                                    {
+                                        name:             String
+                                        publish_template: template
+                                        tank_type:        String
+                                    }
+                        }
+                        
+        :work_template: template
+                        This is the template defined in the config that
+                        represents the current work file
+               
+        :progress_cb:   Function
+                        A progress callback to log progress during pre-publish.  Call:
+                        
+                            progress_cb(percentage, msg)
+                             
+                        to report progress to the UI
+                        
+        :returns:       A list of any tasks that were found which have problems that
+                        need to be reported in the UI.  Each item in the list should
+                        be a dictionary containing the following keys:
+                        {
+                            task:   Dictionary
+                                    This is the task that was passed into the hook and
+                                    should not be modified
+                                    {
+                                        item:...
+                                        output:...
+                                    }
+                                    
+                            errors: List
+                                    A list of error messages (strings) to report    
+                        }
+        """       
+        results = []
+        
+        # validate tasks:
+        for task in tasks:
+            item = task["item"]
+            output = task["output"]
+            errors = []
+        
+            # report progress:
+            progress_cb(0, "Validating", task)
+        
+             # pre-publish alembic_cache output
+            if output["name"] == "alembic_cache":
+                errors.extend(self._validate_item_for_alembic_cache_publish(item))
+            else:
+                # don't know how to publish this output types!
+                errors.append("Don't know how to publish this item!")       
+
+            # if there is anything to report then add to result
+            if len(errors) > 0:
+                # add result:
+                results.append({"task":task, "errors":errors})
+                
+            progress_cb(100)
+            
+        return results
+
     def _validate_item_for_alembic_cache_publish(self, item):
         """
         Validate that the item is valid to be exported 
         to an alembic cache
         """
         errors = []
+        # check that the group still exists:
         if not cmds.objExists(item["name"]):
             errors.append("This group couldn't be found in the scene!")
+            
+        # and that it still contains meshes:
         elif not cmds.ls(item["name"], dag=True, type="mesh"):
             errors.append("This group doesn't appear to contain any meshes!")
+            
+        # finally return any errors
         return errors
 ```
-
-Any problems it finds are returned so that the user is given an opportunity to fix them before publishing.
+---FOLD---
 
 # Step 5 - Publish
 
-The Publish stage is where we're going to export the Alembic Cache file to the publish path and then register it with Shotgun.  For this example this is also the final thing we need to do.
+The Publish stage is where you are going to export the Alembic Cache file to the publish path and then register it with Shotgun.  For this example, this is also the final thing we need to do.
 
 Publishing is also implemented via a hook which is defined in the app configuration by the `hook_secondary_publish` setting.
 
 Again, follow the previous instructions to copy the default hook `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/secondary_publish_tk-maya.py` to your configuration hooks directory and rename it to `alembic_example_secondary_publish.py`.  Then edit the setting in the configuration to:
 
-```
+```yaml
 hook_secondary_publish: alembic_example_secondary_publish
 ```
 
@@ -347,41 +475,39 @@ The app will now use your version of the Publish hook so go ahead and open it up
 
 This hook is also given the list of tasks as well as a few few more inputs:
 
-```
+```python
     def execute(self, tasks, work_template, comment, thumbnail_path, sg_task, primary_publish_path, progress_cb, **kwargs):
 	...
 ```
 
-The comment, thumbnail_path and sg_task represent the information provided by the user through the UI.  The primary_publish_path is the path of the primary publish, in this case the scene file itself.
+The `comment`, `thumbnail_path` and `sg_task` represent the information provided by the user through the UI.  The `primary_publish_path` is the path of the primary publish, in this case the scene file itself.
 
-As with the Pre-Publish hook, the default implementation is just a scaffold for iterating over the tasks so the first thing to do is replace:
+As with the Pre-Publish hook, the default implementation is just a scaffold for iterating over the tasks so the first thing to do is insert some code to handle the new `alembic_cache` output:
 
-so the first thing to do is insert some code to handle the new `alembic_cache` output:
-
-```
-	...
-            # publish alembic_cache output
-            if output["name"] == "alembic_cache":
-		try:
-			self._publish_alembic_cache_for_item(item, output, primary_publish_path, sg_task, comment, progress_cb)
-		except Exception, e:
-			errors.append("Publish failed - %s" % e)
-            else:
-            	# don't know how to publish this output types!
-            	errors.append("Don't know how to publish this item!")
-	...
+```python
+...
+# publish alembic_cache output
+if output["name"] == "alembic_cache":
+    try:
+	   self._publish_alembic_cache_for_item(item, output, primary_publish_path, sg_task, comment, progress_cb)
+    except Exception, e:
+	   errors.append("Publish failed - %s" % e)
+else:
+	# don't know how to publish this output types!
+	errors.append("Don't know how to publish this item!")
+...
 ```
 
 Next, add a new publish method to the `PublishHook` class:
 
-```
+```python
 def _publish_alembic_cache_for_item(self, item, output, primary_publish_path, sg_task, comment, progress_cb)
 	...
 ```
 
-First, this method uses the work_template to extract a dictionary of fields from the current scene path:
+First, it uses the work_template to extract a dictionary of fields from the current scene path:
 
-```
+```python
         scene_path = os.path.abspath(cmds.file(query=True, sn=True))
         fields = work_template.get_fields(scene_path)
         publish_version = fields["version"]
@@ -389,7 +515,7 @@ First, this method uses the work_template to extract a dictionary of fields from
 
 Next, it adds in some additional fields and then builds the publish path to use for the Alembic Cache file:
 
-```
+```python
         fields["TankType"] = tank_type
         fields["grp_name"] = group_name
 
@@ -398,7 +524,7 @@ Next, it adds in some additional fields and then builds the publish path to use 
 
 Using this path, it then uses the Alembic Cache export command `AbcExport` to export the group to the publish path:
 
-```        
+```python      
         frame_start = int(cmds.playbackOptions(q=True, min=True))
         frame_end = int(cmds.playbackOptions(q=True, max=True))
         abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
@@ -411,12 +537,195 @@ Using this path, it then uses the Alembic Cache export command `AbcExport` to ex
 
 Finally, it registers the published Alembic Cache file with Shotgun:
 
-```
+```python
         self._register_publish(publish_path, ...
 ```
 
-You are now ready to publish Alembic Caches for referenced Assets in a Shot scene!
+---FOLD---
+This is the complete version of `alembic_example_secondary_publish.py`
+```python
+import os
+import shutil
+import maya.cmds as cmds
+import maya.mel as mel
+
+import tank
+from tank import Hook
+from tank import TankError
+
+class PublishHook(Hook):
+    """
+    Single hook that implements publish functionality for secondary tasks
+    """    
+    def execute(self, tasks, work_template, comment, thumbnail_path, sg_task, primary_publish_path, progress_cb, **kwargs):
+        """
+        Main hook entry point
+        :tasks:         List of secondary tasks to be published.  Each task is a 
+                        dictionary containing the following keys:
+                        {
+                            item:   Dictionary
+                                    This is the item returned by the scan hook 
+                                    {   
+                                        name:           String
+                                        description:    String
+                                        type:           String
+                                        other_params:   Dictionary
+                                    }
+                                   
+                            output: Dictionary
+                                    This is the output as defined in the configuration - the 
+                                    primary output will always be named 'primary' 
+                                    {
+                                        name:             String
+                                        publish_template: template
+                                        tank_type:        String
+                                    }
+                        }
+                        
+        :work_template: template
+                        This is the template defined in the config that
+                        represents the current work file
+               
+        :comment:       String
+                        The comment provided for the publish
+                        
+        :thumbnail:     Path string
+                        The default thumbnail provided for the publish
+                        
+        :sg_task:       Dictionary (shotgun entity description)
+                        The shotgun task to use for the publish    
+                        
+        :primary_publish_path: Path string
+                        This is the path of the primary published file as returned
+                        by the primary publish hook
+                        
+        :progress_cb:   Function
+                        A progress callback to log progress during pre-publish.  Call:
+                        
+                            progress_cb(percentage, msg)
+                             
+                        to report progress to the UI
+        
+        :returns:       A list of any tasks that had problems that need to be reported 
+                        in the UI.  Each item in the list should be a dictionary containing 
+                        the following keys:
+                        {
+                            task:   Dictionary
+                                    This is the task that was passed into the hook and
+                                    should not be modified
+                                    {
+                                        item:...
+                                        output:...
+                                    }
+                                    
+                            errors: List
+                                    A list of error messages (strings) to report    
+                        }
+        """
+        results = []
+        
+        # publish all tasks:
+        for task in tasks:
+            item = task["item"]
+            output = task["output"]
+            errors = []
+        
+            # report progress:
+            progress_cb(0, "Publishing", task)
+
+            # publish alembic_cache output
+            if output["name"] == "alembic_cache":
+                try:
+                    self._publish_alembic_cache_for_item(item, output, work_template, primary_publish_path, sg_task, comment, thumbnail_path, progress_cb)
+                except Exception, e:
+                    errors.append("Publish failed - %s" % e)
+            else:
+                # don't know how to publish this output types!
+                errors.append("Don't know how to publish this item!")
+                
+            # if there is anything to report then add to result
+            if len(errors) > 0:
+                # add result:
+                results.append({"task":task, "errors":errors})
+             
+            progress_cb(100)
+             
+        return results
+
+    def _publish_alembic_cache_for_item(self, item, output, work_template, primary_publish_path, sg_task, comment, thumbnail_path, progress_cb):
+        """
+        Export an Alembic cache for the specified item and publish it
+        to Shotgun.
+        """
+        group_name = item["name"].strip("|")
+        tank_type = output["tank_type"]
+        publish_template = output["publish_template"]        
+        
+        # get the current scene path and extract fields from it
+        # using the work template:
+        scene_path = os.path.abspath(cmds.file(query=True, sn=True))
+        fields = work_template.get_fields(scene_path)
+        publish_version = fields["version"]
+        
+        # update fields with additional info
+        fields["TankType"] = tank_type
+        fields["grp_name"] = group_name
+
+        # create the publish path by applying the fields 
+        # with the publish template:
+        publish_path = publish_template.apply_fields(fields)
+        
+        # build and execute the Alembic export command for this item:
+        frame_start = int(cmds.playbackOptions(q=True, min=True))
+        frame_end = int(cmds.playbackOptions(q=True, max=True))
+        abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
+        try:
+            self.parent.debug("Executing command: %s" % abc_export_cmd)
+            mel.eval(abc_export_cmd)
+        except Exception, e:
+            raise TankError("Failed to export Alembic Cache: %s" % e)
+        
+        # Finally, register this publish with Shotgun
+        self._register_publish(publish_path, 
+                               group_name, 
+                               sg_task, 
+                               publish_version, 
+                               tank_type,
+                               comment,
+                               thumbnail_path, 
+                               [primary_publish_path])
+        
+    def _register_publish(self, path, name, sg_task, publish_version, tank_type, comment, thumbnail_path, dependency_paths=None):
+        """
+        Helper method to register publish using the 
+        specified publish info.
+        """
+        # construct args:
+        args = {
+            "tk": self.parent.tank,
+            "context": self.parent.context,
+            "comment": comment,
+            "path": path,
+            "name": name,
+            "version_number": publish_version,
+            "thumbnail_path": thumbnail_path,
+            "task": sg_task,
+            "dependency_paths": dependency_paths,
+            "published_file_type":tank_type,
+        }
+        
+        # register publish;
+        sg_data = tank.util.register_publish(**args)
+        
+        return sg_data
+```
+---FOLD---
+
+Everything is now setup to publish Alembic Caches for referenced Assets in a Shot scene!
 
 Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.
 
 Make sure the Alembic Cache items found by your custom scan hook are selected in the UI, add a comment and hit `Publish`.  The app will first validate that the references are valid using your new pre publish hook.  If everything is ok it will then export Alembic Caches and register them as Shotgun published files using your new publish hook!
+
+[image]
+
