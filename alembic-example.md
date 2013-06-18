@@ -73,9 +73,10 @@ But to quickly summarize, you need to do the following:
 
 The app will now use your version of the scan scene hook so go ahead and open it up.
 
+---FOLD---
 The default hook is pretty simple:
 
-```
+```python
 class ScanSceneHook(Hook):
     def execute(self, **kwargs):
         items = []
@@ -93,6 +94,7 @@ class ScanSceneHook(Hook):
 
         return items
 ```
+---FOLD---
 
 The hook returns a list of items that it finds from the scene - currently it just finds the scene itself so let's go ahead and extend it so that it also finds all top level groups that contain one or more meshes:
 
