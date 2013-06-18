@@ -254,13 +254,11 @@ This is the unique publish type that will be used when registering your Alembic 
 icon: 'icons/alembic_output.png'
 ```
 
-This is the icon the app will use to represent outputs of this new type.  Save this icon:
+This is the icon the app will use to represent outputs of this new type.  Save this icon to your configuration's 'icons' directory, e.g. `<root>/config/icons/alembic_output.png`
 
-<img src='images/alembic_publish.png' class='drop-shadow'>
+<img src='images/alembic_output.png' class='drop-shadow'>
 
-to your configuration's 'icons' directory, e.g. `<root>/config/icons/alembic_output.png`
-
-So lets see what this looks like.  Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.  If everything has gone to plan, you will now find some Secondary Publishes listed in the UI!
+Lets see what this looks like.  Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.  If everything has gone to plan, you will now find some Secondary Publishes listed in the UI!
 
 <center>
 <img src='images/ae_alembic_outputs.png' class='drop-shadow'>
@@ -463,7 +461,7 @@ class PrePublishHook(Hook):
 
 The Publish stage is where you are going to export the Alembic Cache file to the publish path and then register it with Shotgun.  For this example, this is also the final thing we need to do.
 
-Publishing is also implemented via a hook which is defined in the app configuration by the `hook_secondary_publish` setting.
+This stage is also implemented via a hook which is defined in the app configuration by the `hook_secondary_publish` setting.
 
 Again, follow the previous instructions to copy the default hook `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/secondary_publish_tk-maya.py` to your configuration hooks directory and rename it to `alembic_example_secondary_publish.py`.  Then edit the setting in the configuration to:
 
@@ -476,8 +474,9 @@ The app will now use your version of the Publish hook so go ahead and open it up
 This hook is also given the list of tasks as well as a few few more inputs:
 
 ```python
-    def execute(self, tasks, work_template, comment, thumbnail_path, sg_task, primary_publish_path, progress_cb, **kwargs):
-	...
+def execute(self, tasks, work_template, comment, thumbnail_path, 
+            sg_task, primary_publish_path, progress_cb, **kwargs):
+    ...
 ```
 
 The `comment`, `thumbnail_path` and `sg_task` represent the information provided by the user through the UI.  The `primary_publish_path` is the path of the primary publish, in this case the scene file itself.
@@ -485,60 +484,62 @@ The `comment`, `thumbnail_path` and `sg_task` represent the information provided
 As with the Pre-Publish hook, the default implementation is just a scaffold for iterating over the tasks so the first thing to do is insert some code to handle the new `alembic_cache` output:
 
 ```python
-...
-# publish alembic_cache output
-if output["name"] == "alembic_cache":
-    try:
-	   self._publish_alembic_cache_for_item(item, output, primary_publish_path, sg_task, comment, progress_cb)
-    except Exception, e:
-	   errors.append("Publish failed - %s" % e)
-else:
-	# don't know how to publish this output types!
-	errors.append("Don't know how to publish this item!")
-...
+    ...
+    # publish alembic_cache output
+    if output["name"] == "alembic_cache":
+        try:
+    	   self._publish_alembic_cache_for_item(item, output, primary_publish_path, sg_task, comment, progress_cb)
+        except Exception, e:
+    	   errors.append("Publish failed - %s" % e)
+    else:
+    	# don't know how to publish this output types!
+    	errors.append("Don't know how to publish this item!")
+    ...
 ```
 
 Next, add a new publish method to the `PublishHook` class:
 
 ```python
-def _publish_alembic_cache_for_item(self, item, output, primary_publish_path, sg_task, comment, progress_cb)
+def _publish_alembic_cache_for_item(self, item, output, primary_publish_path, 
+                                    sg_task, comment, progress_cb)
 	...
 ```
 
-First, it uses the work_template to extract a dictionary of fields from the current scene path:
+It uses the work_template to extract a dictionary of fields from the current scene path:
 
 ```python
-scene_path = os.path.abspath(cmds.file(query=True, sn=True))
-fields = work_template.get_fields(scene_path)
-publish_version = fields["version"]
-```        
+    scene_path = os.path.abspath(cmds.file(query=True, sn=True))
+    fields = work_template.get_fields(scene_path)
+    publish_version = fields["version"]
+```
 
 Next, it adds in some additional fields and then builds the publish path to use for the Alembic Cache file:
 
 ```python
-fields["TankType"] = tank_type
-fields["grp_name"] = group_name
-
-publish_path = publish_template.apply_fields(fields)
+    fields["TankType"] = tank_type
+    fields["grp_name"] = group_name
+    
+    publish_path = publish_template.apply_fields(fields)
 ```
 
 Using this path, it then uses the Alembic Cache export command `AbcExport` to export the group to the publish path:
 
 ```python      
-frame_start = int(cmds.playbackOptions(q=True, min=True))
-frame_end = int(cmds.playbackOptions(q=True, max=True))
-abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
-try:
-    self.parent.debug("Executing command: %s" % abc_export_cmd)
-    mel.eval(abc_export_cmd)
-except Exception, e:
-    raise TankError("Failed to export Alembic Cache: %s" % e)
+    frame_start = int(cmds.playbackOptions(q=True, min=True))
+    frame_end = int(cmds.playbackOptions(q=True, max=True))
+    abc_export_cmd = ("AbcExport -j \"-fr %d %d -root %s -file %s\"" 
+                        % (frame_start, frame_end, item["name"], publish_path))
+    try:
+        self.parent.debug("Executing command: %s" % abc_export_cmd)
+        mel.eval(abc_export_cmd)
+    except Exception, e:
+        raise TankError("Failed to export Alembic Cache: %s" % e)
 ```
 
 Finally, it registers the published Alembic Cache file with Shotgun:
 
 ```python
-self._register_publish(publish_path, ...
+    self._register_publish(publish_path, ...
 ```
 
 ---FOLD---
