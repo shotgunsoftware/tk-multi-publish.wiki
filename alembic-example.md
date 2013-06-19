@@ -2,7 +2,7 @@
 
 This example shows you how to configure the Multi Publish app in Maya for the Shot_Step environment so that in addition to the scene file, it will also publish Alembic Cache files for any top level groups that contain meshes that are found in the scene.
 
-# Before we begin
+# Before You Begin
 
 To publish Alembic Cache files from Maya, make sure that the `AbcExport` plug-in is loaded in the plug-in manager.  You`ll also need a Shot scene with some grouped meshes ready to be published.
 
@@ -171,7 +171,7 @@ class ScanSceneHook(Hook):
 
 Now you've told the app how to find mesh groups in the scene, the next step is to tell it what outputs are available for these groups...
 
-# Step 3 - Define the outputs
+# Step 3 - Define the Outputs
 
 The Multi Publish app has two types of output:  
 * `Primary` - Typically the Primary output is used to represent your scene file - there can only be a single Primary output.  
@@ -217,7 +217,7 @@ The name should be unique across all outputs and can't be `primary` as this is r
 scene_item_type: mesh_group
 ```
 
-Remember the type returned for each item in the scan scene hook back in Step 2?  Setting the `scene_item_type` in the output to the same type tells the app that for all items of type `mesh_group` we want to publish an `Alembic Cache` output for it.
+Remember the type returned for each item in the scan scene hook back in Step 2?  Setting the `scene_item_type` in the output to the same type tells the app that for all items of type `mesh_group` you want to publish an `Alembic Cache` output for it.
 
 _Tip: This mechanism allows the association of multiple different outputs with a single item type so if you want to add another output later, for example OBJ export, you can do this without having to modify the scan hook again._
 
@@ -744,6 +744,7 @@ class PublishHook(Hook):
         
         return sg_data
 ```
+---FOLD---
 
 ---FOLD---
 This is the complete `tk-multi-publish-alembic-example` configuration in the `Shot_Step` environment.
