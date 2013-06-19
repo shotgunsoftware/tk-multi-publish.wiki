@@ -7,7 +7,7 @@ This example shows you how to configure the Multi Publish app in Maya for the Sh
 To publish Alembic Cache files from Maya, make sure that the `AbcExport` plug-in is loaded in the plug-in manager.  You`ll also need a Shot scene with some grouped meshes ready to be published.
 
 <center>
-<img src='images/ae_prerequsites.png' class='drop-shadow'>
+<img src='images/ae_prerequisites.png' class='drop-shadow'>
 </center>
 
 # Step 1 - Prepare the environment
@@ -770,7 +770,7 @@ tk-multi-publish-alembic-example:
   - description: 'Publish Alembic Cache data for the model'
     display_group: Caches
     display_name: Alembic Cache
-    icon: 'icons/alembic.png'
+    icon: 'icons/alembic_output.png'
     name: alembic_cache
     publish_template: maya_shot_mesh_alembic_cache
     required: false
