@@ -1,7 +1,3 @@
-# Introduction
-
-This example shows you how to configure the Multi Publish app in Maya for the Shot_Step environment so that in addition to the scene file, it will also publish Alembic Cache files for any top level groups that contain meshes that are found in the scene.
-
 # Before You Begin
 
 To publish Alembic Cache files from Maya, make sure that the `AbcExport` plug-in is loaded in the plug-in manager.  You`ll also need a Shot scene with some grouped meshes ready to be published.
@@ -28,7 +24,7 @@ engines:
         ...
 ```
 
-_Tip: If you want to experiment with a new configuration for an app you can duplicate the entry in the environment and call it something different.  Many apps also support a separate display name to help differentiate them in the Tank Menu._
+_Tip: If you want to experiment with a new configuration for an app you can duplicate the entry in the environment and call it something different.  Many apps also support a separate display name to help differentiate them in the main Menu._
 
 For this example, modify the app name and display name to be `tk-multi-publish-alembic-example` and `Publish Alembic Example` respectively.  The initial configuration should now look like:
 
@@ -62,9 +58,7 @@ Save the config and then reload the engines and apps in Maya.  You'll now have a
 
 The first thing the app does is scan the scene for things to publish.  To do this, it uses the hook specified by the `hook_scan_scene` setting.  The default implementation just looks for the scene itself.  Using this as a starting point, you are going to extend it to additionally find the referenced assets from the scene.
 
-Full instructions on how to work with hooks can be found here:
-
-LINKBOX_DOC:11:Administering and Configuring Tank 
+LINKBOX_DOC:11:Read this doc for full instructions on how to work with hooks.
 
 To quickly summarize, you need to do the following:
 
@@ -261,7 +255,7 @@ This is the icon the app will use to represent outputs of this new type.  Save t
 
 to your configuration's 'icons' directory, e.g. `<pc_root>/config/icons/alembic_output.png`
 
-Lets see what this looks like.  Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.  If everything has gone to plan, you will now find some Secondary Publishes listed in the UI!
+Lets see what this looks like.  Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the menu.  If everything has gone to plan, you will now find some Secondary Publishes listed in the UI!
 
 <center>
 <img src='images/ae_alembic_outputs.png' class='drop-shadow'>
@@ -780,7 +774,7 @@ tk-multi-publish-alembic-example:
 
 Everything is now setup to publish Alembic Caches for referenced Assets in a Shot scene!
 
-Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the Tank menu.
+Save the config, reload the app in Maya, open up your test Shot scene and run the `Publish Alembic Example` command from the menu.
 
 Make sure the Alembic Cache items found by your custom scan hook are selected in the UI, add a comment and hit `Publish`.  The app will first validate that the references are valid using your new pre publish hook.  If everything is ok it will then export Alembic Caches and register them as Shotgun published files using your new publish hook!
 
