@@ -709,7 +709,7 @@
 			<array>
 				<dict>
 					<key>Bounds</key>
-					<string>{{296.81143188476562, 1328}, {205.6484375, 38}}</string>
+					<string>{{77.68524169921875, 1335.25}, {205.6484375, 38}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>FitText</key>
@@ -733,7 +733,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86575</integer>
+					<integer>86590</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -773,7 +773,7 @@
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{76.190658569335938, 1328}, {160.4111328125, 38}}</string>
+					<string>{{468.87380981445312, 1335.25}, {160.4111328125, 38}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>FitText</key>
@@ -797,7 +797,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86576</integer>
+					<integer>86591</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -837,11 +837,11 @@
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{302.587158203125, 1504}, {340.35205078125, 35}}</string>
+					<string>{{83.460968017578125, 1511.25}, {340.35205078125, 35}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86577</integer>
+					<integer>86592</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -883,11 +883,11 @@
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{95.4111328125, 1489}, {141, 124}}</string>
+					<string>{{488.09428405761719, 1496.25}, {141, 124}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86578</integer>
+					<integer>86593</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -929,11 +929,11 @@
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{76.190658569335938, 1396}, {179.44095477386935, 269.5}}</string>
+					<string>{{468.87380981445312, 1403.25}, {179.44095477386935, 269.5}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86579</integer>
+					<integer>86594</integer>
 					<key>ImageID</key>
 					<integer>21</integer>
 					<key>Shape</key>
@@ -961,11 +961,11 @@
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{296.81143188476562, 1396}, {351.90350341796875, 269.5}}</string>
+					<string>{{77.68524169921875, 1403.25}, {351.90350341796875, 269.5}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86580</integer>
+					<integer>86595</integer>
 					<key>ImageID</key>
 					<integer>20</integer>
 					<key>Shape</key>
@@ -997,7 +997,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86581</integer>
+					<integer>86596</integer>
 					<key>ImageID</key>
 					<integer>1</integer>
 					<key>Shape</key>
@@ -1030,7 +1030,7 @@
 				</dict>
 			</array>
 			<key>ID</key>
-			<integer>86574</integer>
+			<integer>86589</integer>
 		</dict>
 		<dict>
 			<key>Class</key>
@@ -1868,7 +1868,7 @@ Output}</string>
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2013-06-19 14:11:21 +0000</string>
+	<string>2013-06-19 14:13:55 +0000</string>
 	<key>Modifier</key>
 	<string>Alan Dann</string>
 	<key>NotesVisible</key>
@@ -1971,13 +1971,13 @@ Output}</string>
 		<key>SidebarWidth</key>
 		<integer>120</integer>
 		<key>Zoom</key>
-		<real>1</real>
+		<real>0.25</real>
 		<key>ZoomValues</key>
 		<array>
 			<array>
 				<string>Canvas 1</string>
-				<real>1</real>
-				<real>2</real>
+				<real>0.25</real>
+				<real>0.5</real>
 			</array>
 		</array>
 	</dict>

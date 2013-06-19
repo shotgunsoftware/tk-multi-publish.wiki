@@ -535,12 +535,10 @@ First, it uses the work_template to extract a dictionary of fields from the curr
     publish_version = fields["version"]
 ```
 
-Next, it adds in some additional fields and then builds the publish path to use for the Alembic Cache file:
+Next, it adds the group name to the fields and then builds the publish path to use for the Alembic Cache file:
 
 ```python
-    fields["TankType"] = tank_type
     fields["grp_name"] = group_name
-    
     publish_path = publish_template.apply_fields(fields)
 ```
 
@@ -692,8 +690,7 @@ class PublishHook(Hook):
         fields = work_template.get_fields(scene_path)
         publish_version = fields["version"]
         
-        # update fields with additional info
-        fields["TankType"] = tank_type
+        # update fields with the group name:
         fields["grp_name"] = group_name
 
         # create the publish path by applying the fields 
