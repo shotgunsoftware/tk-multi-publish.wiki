@@ -1,6 +1,8 @@
 The main interface is split into three key sections:
 
-[image of main sections]
+<center>
+<img src='images/main_ui.png' class='drop-shadow'>
+</center>
 
 * *Primary Output.*  Items to be published are organized by their output type with the primary output given prominence at the top of the UI.  There must be exactly one item to publish for the primary output which would typically be the scene file itself.
 
@@ -23,7 +25,9 @@ Multi Publish has been designed to be extremely configurable with all the key st
 
 These are the main hooks that together comprise the publish workflow:
 
-[image of hooks and flow of data]
+<center>
+<img src='images/hook_flow.png' class='drop-shadow'>
+</center>
 
 * *hook_scan_scene* is responsible for scanning the current scene for items to be published.  It should return a primary item together with any number of secondary items.
 * *hook_primary_pre_publish* is typically where you would validate that the primary item can be published.  This can return a list of non-fatal problems that won't stop the publish.
