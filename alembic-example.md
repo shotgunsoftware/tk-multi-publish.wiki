@@ -56,11 +56,11 @@ Save the config and then reload the engines and apps in Maya.  You'll now have a
 
 # Step 2 - Scan the Scene
 
-The first thing the app does is scan the scene for things to publish.  To do this, it uses the hook specified by the `hook_scan_scene` setting.  The default implementation just looks for the scene itself.  Using this as a starting point, you are going to extend it to additionally find the referenced assets from the scene.
+The first thing the app does is scan the scene for things to publish.  To do this, it uses the hook specified by the `hook_scan_scene` setting.  The default implementation just looks for the scene itself, so using this as a starting point, you are going to extend it to additionally find grouped geometry from the scene.
 
 LINKBOX_DOC:11:Read this doc for full instructions on how to work with hooks.
 
-To quickly summarize, you need to do the following:
+To quickly summarize, you need to do the following to take the default hook as a starting point for this implementation:
 
 * Locate the default implementation - this can be found in `<code_root>/install/apps/app_store/tk-multi-publish/<version>/hooks/scan_scene_tk-maya.py`.
 * Copy this hook to the hooks directory in your current pipeline configuration, e.g. `<pc_root>/config/hooks`
