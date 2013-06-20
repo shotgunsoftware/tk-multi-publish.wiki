@@ -10,9 +10,9 @@ The main interface is split into three key sections:
 
 When using the app, the artist workflow would typically be:
 
-* Launch the app, select the items to be published, choose the Shotgun task, set the thumbnail, enter a comment and then click ÔPublishÕ.
+* Launch the app, select the items to be published, choose the Shotgun task, set the thumbnail, enter a comment and then click 'Publish'.
 * The app will perform a pre-publish validation pass on the selected items.  
-* If there are any problems it will ask if it should continue.  If it shouldnÕt then it will stop and display the problems, allowing them to be fixed before continuing.
+* If there are any problems it will ask if it should continue.  If it shouldn't then it will stop and display the problems, allowing them to be fixed before continuing.
 * If there were no problems or it was told to ignore any problems, it will then publish all selected items, starting with the primary.
 * As long as the primary item is successfully published, the app will finish by running a post-publish step.  Typically this is used to version-up the current scene and do any cleanup.
 * Finally the result: Success or Failure, is displayed together with any problems reported by the publish step.
@@ -26,7 +26,7 @@ These are the main hooks that together comprise the publish workflow:
 [image of hooks and flow of data]
 
 * *hook_scan_scene* is responsible for scanning the current scene for items to be published.  It should return a primary item together with any number of secondary items.
-* *hook_primary_pre_publish* is typically where you would validate that the primary item can be published.  This can return a list of non-fatal problems that wonÕt stop the publish.
+* *hook_primary_pre_publish* is typically where you would validate that the primary item can be published.  This can return a list of non-fatal problems that won't stop the publish.
 * *hook_secondary_pre_publish* is where the validation of all secondary items happens.  Again this can return a list of problems that the user will have the opportunity to fix before continuing.
 * *hook_primary_publish* will publish the primary item for the primary output.  Typically this is responsible for copying the current scene file to the publish area and registering it with Shotgun.  It should return the full path to the published file which is then passed as a dependency to the secondary publish hook.  Raising an exception within this hook will stop the publish and notify the user.
 * *hook_secondary_publish* publishes the secondary items for the secondary outputs.  Again this typically exports or copies the published files and then registers them with Shotgun.
@@ -34,21 +34,21 @@ These are the main hooks that together comprise the publish workflow:
 
 These additional hooks can be used to customize the behaviour of the app.
 
-* *hook_thumbnail* can be used to provide a thumbnail for the publish in cases where performing a screen capture doesnÕt make any sense.  If this returns a file path to a thumbnail then the screen capture functionality is disabled.
+* *hook_thumbnail* can be used to provide a thumbnail for the publish in cases where performing a screen capture doesn't make any sense.  If this returns a file path to a thumbnail then the screen capture functionality is disabled.
 * *hook_copy_file* is used to do any disk based file copying of files by the app.  The default hooks use a utility method on the app which in turn calls this hook.  To do this, call `self.parent.copy_file(...)` from within the hook.
 
 # Outputs & Items
 
-ItÕs important to understand the relationship between the outputs defined in the configuration and the items returned by the scan-scene hook.
+It's important to understand the relationship between the outputs defined in the configuration and the items returned by the scan-scene hook.
 
 Each output has a `scene_item_type` property which is an arbitrary string defined by the configuration.  
 
 The `primary_scene_item_type` must be unique.
-Multiple secondary outputs can share the same `scene_item_type`.  For example, if the two secondary outputs: ÔOBJÕ and ÔAlembic CacheÕ are given the same scene_item_type `geometry`, this indicates the intention that all geometry items from the scene should have both an OBJ and Alembic Cache file published for them.
+Multiple secondary outputs can share the same `scene_item_type`.  For example, if the two secondary outputs: 'OBJ' and 'Alembic Cache' are given the same scene_item_type `geometry`, this indicates the intention that all geometry items from the scene should have both an OBJ and Alembic Cache file published for them.
 
 Each item returned by the scan-scene hook has a `type` which must match a `scene_item_type` for one of the outputs defined in the configuration.
 
-The app will combine the list of items with the list of outputs using the mapping between the outputÕs `scene_item_type` and the itemÕs `type` and present the final list to the user to allow them to select the items for each output to be published.
+The app will combine the list of items with the list of outputs using the mapping between the output's `scene_item_type` and the item's `type` and present the final list to the user to allow them to select the items for each output to be published.
 
 
 
@@ -57,22 +57,22 @@ The app will combine the list of items with the list of outputs using the mappin
 
 Before Multi Publish, each engine had it's own bespoke publishing app which, in addition to publishing, would also typically include functionality such as Snapshot and Versioning tools.
 
-Multi Publish provides much more powerful and flexible publishing functionality but doesnâ€™t provide Snapshot and Versioning.  Instead, separate apps have been released to provide these features.
+Multi Publish provides much more powerful and flexible publishing functionality but doesn't provide Snapshot and Versioning.  Instead, separate apps have been released to provide these features.
 
 These additional new apps are:
 
 * **Multi Snapshot (`tk-multi-snapshot`)** - with this app you can create local snapshots/backups of your work   files.  Using the Snapshot history tool you can then easily restore from a previous snapshot
 * **Multi Work Files (`tk-multi-workfiles`)** - with this app you can save any file as a new work file and easily manage the version of an open work file.  Additionally it also provides the new Work File Manager which lets you change your work area/context and open/manage publishes and work files.
-* For Nuke, the Tank Write Node has been split out from the Nuke Publish App into itâ€™s own app (`tk-nuke-writenode`).
+* For Nuke, the Tank Write Node has been split out from the Nuke Publish App into it's own app (`tk-nuke-writenode`).
 
-**_Note! Because the Tank Write Node provides a Nuke Gizmo, it isnâ€™t valid to have both tk-nuke-publish and Multi Publish + tk-nuke-writenode installed together._**
+**_Note! Because the Tank Write Node provides a Nuke Gizmo, it isn't valid to have both tk-nuke-publish and Multi Publish + tk-nuke-writenode installed together._**
 
 With the release of this suite of apps, the engine specific publishing apps are now being deprecated.  Below you will find instructions on how to upgrade an existing config to use these new apps.
 
 To upgrade, you will need to do the following:
 
 ## Step 1 - Backup Existing Configuration
-Itâ€™s advised that you back up your current configuration before upgrading to Multi Publish as the upgrade steps will remove the old publish app settings and you may need to refer to them if something goes wrong.
+It's advised that you back up your current configuration before upgrading to Multi Publish as the upgrade steps will remove the old publish app settings and you may need to refer to them if something goes wrong.
 
 To backup your current configuration, just make a copy of the directory:
 
@@ -91,7 +91,7 @@ Use the tank command to install the new apps.  For example, to install all of th
 > tank Project XYZ install_app Shot tk-nuke tk-nuke-writenode
 ```
 
-Enter any settings that arenâ€™t provided as defaults where prompted, typically these will be the templates required by the different apps.
+Enter any settings that aren't provided as defaults where prompted, typically these will be the templates required by the different apps.
 
 ## Step 3 - Update App Settings
 
