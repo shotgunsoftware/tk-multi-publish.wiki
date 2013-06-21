@@ -64,9 +64,9 @@ These additional new apps are:
 
 * **Multi Snapshot (`tk-multi-snapshot`)** - with this app you can create local snapshots/backups of your work   files.  Using the Snapshot history tool you can then easily restore from a previous snapshot
 * **Multi Work Files (`tk-multi-workfiles`)** - with this app you can save any file as a new work file and easily manage the version of an open work file.  Additionally it also provides the new Work File Manager which lets you change your work area/context and open/manage publishes and work files.
-* For Nuke, the Tank Write Node has been split out from the Nuke Publish App into it's own app (`tk-nuke-writenode`).
+* For Nuke, the Shotgun Write Node has been split out from the Nuke Publish App into it's own app (`tk-nuke-writenode`).
 
-**_Note! Because the Tank Write Node provides a Nuke Gizmo, it isn't valid to have both tk-nuke-publish and Multi Publish + tk-nuke-writenode installed together._**
+**_Note! Because the Shotgun Write Node provides a Nuke Gizmo, it isn't valid to have both tk-nuke-publish and Multi Publish + tk-nuke-writenode installed together._**
 
 With the release of this suite of apps, the engine specific publishing apps are now being deprecated.  Below you will find instructions on how to upgrade an existing config to use these new apps.
 
@@ -83,7 +83,7 @@ To backup your current configuration, just make a copy of the directory:
 
 ## Step 2 - Install New Apps
 
-Use the tank command to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment** in project XYZ, run the following commands:
+Use the shotgun command to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment** in project XYZ, run the following commands:
 
 ```
 > tank Project XYZ install_app Shot tk-nuke tk-multi-publish
@@ -120,8 +120,8 @@ engines:
 
 3. Edit the settings as required.  If you need to, you can refer to the settings for your old publish app which will still be installed at this stage.
 
-### Nuke - Tank Write Node
-To support publishing of Tank Write Nodes in Nuke, it is necessary to modify the default settings for `tk-multi-publish`.  To do this, change the `secondary_outputs` setting to:
+### Nuke - Shotgun Write Node
+To support publishing of Shotgun Write Nodes in Nuke, it is necessary to modify the default settings for `tk-multi-publish`.  To do this, change the `secondary_outputs` setting to:
 
 ```yaml
     secondary_outputs:
@@ -137,7 +137,7 @@ To support publishing of Tank Write Nodes in Nuke, it is necessary to modify the
       tank_type: 'Rendered Image'
 ```
 
-If you have defined additional Tank Write Node profiles in your `tk-nuke-publish` settings, you should also ensure that these are copied across to the new `tk-nuke-writenode` app's settings.  
+If you have defined additional Shotgun Write Node profiles in your `tk-nuke-publish` settings, you should also ensure that these are copied across to the new `tk-nuke-writenode` app's settings.  
 
 To do this:
 
@@ -168,4 +168,4 @@ To do this for the Shot environment you would run the tank update command:
     
 ## Step 6 - Test!
 
-You are now set up and ready to go with the new Multi Publish pipeline - if you have any problems please contact Tank support.
+You are now set up and ready to go with the new Multi Publish pipeline - if you have any problems please contact support.
