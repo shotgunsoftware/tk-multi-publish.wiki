@@ -1,4 +1,4 @@
-Welcome to the Wiki Documentation for this Tank Component!
+Welcome to the Wiki Documentation for this Shotgun pipeline toolkit Component!
 
 # Documentation
 For general Documentation, see the following page: [[Documentation]]
