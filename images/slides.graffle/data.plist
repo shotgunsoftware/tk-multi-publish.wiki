@@ -1230,10 +1230,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86697</integer>
+						<integer>86783</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86696</integer>
+					<integer>86782</integer>
 					<key>Points</key>
 					<array>
 						<string>{563.552490234375, 2486.0899047851562}</string>
@@ -1288,7 +1288,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86698</integer>
+						<integer>86784</integer>
 						<key>Info</key>
 						<integer>1</integer>
 					</dict>
@@ -1319,7 +1319,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86697</integer>
+					<integer>86783</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -1363,7 +1363,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86698</integer>
+					<integer>86784</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -1409,10 +1409,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86704</integer>
+						<integer>86790</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86699</integer>
+					<integer>86785</integer>
 					<key>Points</key>
 					<array>
 						<string>{257.40667724609409, 2252.0752563476562}</string>
@@ -1466,7 +1466,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86702</integer>
+						<integer>86788</integer>
 					</dict>
 				</dict>
 				<dict>
@@ -1495,7 +1495,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86700</integer>
+					<integer>86786</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -1539,7 +1539,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86701</integer>
+					<integer>86787</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -1585,7 +1585,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86702</integer>
+					<integer>86788</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -1631,10 +1631,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86700</integer>
+						<integer>86786</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86703</integer>
+					<integer>86789</integer>
 					<key>Points</key>
 					<array>
 						<string>{257.40667724609409, 2383.5549926757812}</string>
@@ -1688,7 +1688,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86701</integer>
+						<integer>86787</integer>
 						<key>Info</key>
 						<integer>4</integer>
 					</dict>
@@ -1719,7 +1719,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86704</integer>
+					<integer>86790</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -1759,13 +1759,13 @@
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{224, 2177.7876586914062}, {451.904052734375, 369.784912109375}}</string>
+					<string>{{224, 2177.78759765625}, {451.904052734375, 369.784912109375}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86705</integer>
+					<integer>86791</integer>
 					<key>ImageID</key>
-					<integer>24</integer>
+					<integer>26</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -1793,7 +1793,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86706</integer>
+					<integer>86792</integer>
 					<key>ImageID</key>
 					<integer>1</integer>
 					<key>Shape</key>
@@ -1826,7 +1826,7 @@
 				</dict>
 			</array>
 			<key>ID</key>
-			<integer>86695</integer>
+			<integer>86781</integer>
 		</dict>
 		<dict>
 			<key>Class</key>
@@ -1839,10 +1839,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86555</integer>
+						<integer>86815</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86554</integer>
+					<integer>86814</integer>
 					<key>Points</key>
 					<array>
 						<string>{564.40682547423603, 1063.4715576171875}</string>
@@ -1896,7 +1896,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86556</integer>
+						<integer>86816</integer>
 					</dict>
 				</dict>
 				<dict>
@@ -1925,7 +1925,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86555</integer>
+					<integer>86815</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0.09201264936666087, 0.5}</string>
@@ -1973,7 +1973,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86556</integer>
+					<integer>86816</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -2019,7 +2019,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86557</integer>
+					<integer>86817</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{-0.5, 0}</string>
@@ -2052,10 +2052,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86561</integer>
+						<integer>86821</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86558</integer>
+					<integer>86818</integer>
 					<key>Points</key>
 					<array>
 						<string>{246.17076110839844, 1139.3521728515625}</string>
@@ -2109,7 +2109,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86560</integer>
+						<integer>86820</integer>
 					</dict>
 				</dict>
 				<dict>
@@ -2118,10 +2118,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86562</integer>
+						<integer>86822</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86559</integer>
+					<integer>86819</integer>
 					<key>Points</key>
 					<array>
 						<string>{239.17076110839844, 1229.5}</string>
@@ -2175,7 +2175,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86557</integer>
+						<integer>86817</integer>
 					</dict>
 				</dict>
 				<dict>
@@ -2184,7 +2184,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86560</integer>
+					<integer>86820</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{-0.5, 0}</string>
@@ -2237,7 +2237,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86561</integer>
+					<integer>86821</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -2301,7 +2301,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86562</integer>
+					<integer>86822</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -2350,7 +2350,7 @@
 							<key>Class</key>
 							<string>ShapedGraphic</string>
 							<key>ID</key>
-							<integer>86564</integer>
+							<integer>86824</integer>
 							<key>ImageID</key>
 							<integer>19</integer>
 							<key>Shape</key>
@@ -2380,7 +2380,7 @@
 							<key>Class</key>
 							<string>ShapedGraphic</string>
 							<key>ID</key>
-							<integer>86565</integer>
+							<integer>86825</integer>
 							<key>ImageID</key>
 							<integer>13</integer>
 							<key>Shape</key>
@@ -2406,17 +2406,17 @@
 						</dict>
 					</array>
 					<key>ID</key>
-					<integer>86563</integer>
+					<integer>86823</integer>
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{45.54339599609375, 894.7159423828125}, {284.90939331054688, 233.13623046875}}</string>
+					<string>{{45.54339599609375, 894.7159423828125}, {279.59912109375, 238.7840576171875}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86566</integer>
+					<integer>86826</integer>
 					<key>ImageID</key>
-					<integer>12</integer>
+					<integer>29</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -2444,7 +2444,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86567</integer>
+					<integer>86827</integer>
 					<key>ImageID</key>
 					<integer>1</integer>
 					<key>Shape</key>
@@ -2477,7 +2477,7 @@
 				</dict>
 			</array>
 			<key>ID</key>
-			<integer>86553</integer>
+			<integer>86813</integer>
 		</dict>
 		<dict>
 			<key>Class</key>
@@ -2840,7 +2840,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86684</integer>
+					<integer>86795</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -2884,7 +2884,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86685</integer>
+					<integer>86796</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -2930,10 +2930,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86684</integer>
+						<integer>86795</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86686</integer>
+					<integer>86797</integer>
 					<key>Points</key>
 					<array>
 						<string>{219.50000000000031, 679.1250039955205}</string>
@@ -2987,7 +2987,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86685</integer>
+						<integer>86796</integer>
 						<key>Info</key>
 						<integer>4</integer>
 					</dict>
@@ -2998,7 +2998,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86687</integer>
+					<integer>86798</integer>
 					<key>ImageID</key>
 					<integer>23</integer>
 					<key>Shape</key>
@@ -3028,9 +3028,9 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86688</integer>
+					<integer>86799</integer>
 					<key>ImageID</key>
-					<integer>11</integer>
+					<integer>27</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -3058,7 +3058,7 @@
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86689</integer>
+					<integer>86800</integer>
 					<key>ImageID</key>
 					<integer>1</integer>
 					<key>Shape</key>
@@ -3091,7 +3091,7 @@
 				</dict>
 			</array>
 			<key>ID</key>
-			<integer>86683</integer>
+			<integer>86794</integer>
 		</dict>
 		<dict>
 			<key>Class</key>
@@ -3104,10 +3104,10 @@
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86679</integer>
+						<integer>86808</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86674</integer>
+					<integer>86803</integer>
 					<key>Points</key>
 					<array>
 						<string>{220.50000000000034, 113.375}</string>
@@ -3161,7 +3161,7 @@
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86677</integer>
+						<integer>86806</integer>
 					</dict>
 				</dict>
 				<dict>
@@ -3190,7 +3190,7 @@
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86675</integer>
+					<integer>86804</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -3235,7 +3235,7 @@ Outputs - currently there aren't any!}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86676</integer>
+					<integer>86805</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -3281,7 +3281,7 @@ Outputs - currently there aren't any!}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86677</integer>
+					<integer>86806</integer>
 					<key>Magnets</key>
 					<array>
 						<string>{0, 1}</string>
@@ -3327,10 +3327,10 @@ Outputs - currently there aren't any!}</string>
 					<key>Head</key>
 					<dict>
 						<key>ID</key>
-						<integer>86675</integer>
+						<integer>86804</integer>
 					</dict>
 					<key>ID</key>
-					<integer>86678</integer>
+					<integer>86807</integer>
 					<key>Points</key>
 					<array>
 						<string>{220.50000000000034, 254.125}</string>
@@ -3384,7 +3384,7 @@ Outputs - currently there aren't any!}</string>
 					<key>Tail</key>
 					<dict>
 						<key>ID</key>
-						<integer>86676</integer>
+						<integer>86805</integer>
 						<key>Info</key>
 						<integer>4</integer>
 					</dict>
@@ -3415,7 +3415,7 @@ Outputs - currently there aren't any!}</string>
 						<real>16</real>
 					</dict>
 					<key>ID</key>
-					<integer>86679</integer>
+					<integer>86808</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -3462,7 +3462,7 @@ Output}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86680</integer>
+					<integer>86809</integer>
 					<key>ImageID</key>
 					<integer>22</integer>
 					<key>Shape</key>
@@ -3492,9 +3492,9 @@ Output}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86681</integer>
+					<integer>86810</integer>
 					<key>ImageID</key>
-					<integer>10</integer>
+					<integer>28</integer>
 					<key>Shape</key>
 					<string>Rectangle</string>
 					<key>Style</key>
@@ -3522,7 +3522,7 @@ Output}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>ID</key>
-					<integer>86682</integer>
+					<integer>86811</integer>
 					<key>ImageID</key>
 					<integer>1</integer>
 					<key>Shape</key>
@@ -3555,7 +3555,7 @@ Output}</string>
 				</dict>
 			</array>
 			<key>ID</key>
-			<integer>86673</integer>
+			<integer>86802</integer>
 		</dict>
 		<dict>
 			<key>Class</key>
@@ -3643,7 +3643,7 @@ Output}</string>
 	<key>HPages</key>
 	<integer>2</integer>
 	<key>ImageCounter</key>
-	<integer>25</integer>
+	<integer>30</integer>
 	<key>ImageLinkBack</key>
 	<array>
 		<dict/>
@@ -3661,16 +3661,16 @@ Output}</string>
 	</array>
 	<key>ImageList</key>
 	<array>
-		<string>image24.tiff</string>
+		<string>image29.tiff</string>
+		<string>image28.tiff</string>
+		<string>image27.tiff</string>
+		<string>image26.tiff</string>
 		<string>image23.tiff</string>
 		<string>image22.tiff</string>
 		<string>image21.tiff</string>
 		<string>image20.tiff</string>
 		<string>image19.tiff</string>
 		<string>image13.tiff</string>
-		<string>image12.tiff</string>
-		<string>image11.tiff</string>
-		<string>image10.tiff</string>
 		<string>image8.tiff</string>
 		<string>image1.tiff</string>
 	</array>
@@ -3711,7 +3711,7 @@ Output}</string>
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2013-06-20 15:43:44 +0000</string>
+	<string>2013-06-27 09:04:33 +0000</string>
 	<key>Modifier</key>
 	<string>Alan Dann</string>
 	<key>NotesVisible</key>
@@ -3801,6 +3801,8 @@ Output}</string>
 				<string>Canvas 1</string>
 			</dict>
 		</array>
+		<key>Frame</key>
+		<string>{{142, 4}, {1396, 1024}}</string>
 		<key>ListView</key>
 		<false/>
 		<key>OutlineWidth</key>
@@ -3813,6 +3815,8 @@ Output}</string>
 		<true/>
 		<key>SidebarWidth</key>
 		<integer>120</integer>
+		<key>VisibleRegion</key>
+		<string>{{0, 604.5}, {1104, 870}}</string>
 		<key>Zoom</key>
 		<real>1</real>
 		<key>ZoomValues</key>

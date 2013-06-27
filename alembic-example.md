@@ -234,7 +234,7 @@ keys:
         
 paths:        
     ...
-    maya_shot_mesh_alembic_cache: sequences/{Sequence}/{Shot}/{Step}/publish/maya/{name}[_{grp_name}].v{version}.abc
+    maya_shot_mesh_alembic_cache: '@shot_root/publish/maya/{name}[_{grp_name}].v{version}.abc'
 ```
 
 If you are using the default config you can add this to your `templates.yml` file.  Otherwise you may have to tweak the template and/or hooks to work correctly.  
@@ -502,8 +502,8 @@ with:
 # publish alembic_cache output
 if output["name"] == "alembic_cache":
     try:
-	   self._publish_alembic_cache_for_item(item, output, primary_publish_path, 
-	                                        sg_task, comment, progress_cb)
+       self._publish_alembic_cache_for_item(item, output, work_template, primary_publish_path, 
+                                            sg_task, comment, thumbnail_path, progress_cb)
     except Exception, e:
 	   errors.append("Publish failed - %s" % e)
 else:
@@ -514,9 +514,9 @@ else:
 Next, add a new publish method to the `PublishHook` class:
 
 ```python
-def _publish_alembic_cache_for_item(self, item, output, primary_publish_path, 
-                                    sg_task, comment, progress_cb)
-	...
+def _publish_alembic_cache_for_item(self, item, output, work_template, primary_publish_path, 
+                                    sg_task, comment, thumbnail_path, progress_cb)
+    ...
 ```
 
 Lets look at what this new method does.
@@ -696,7 +696,7 @@ class PublishHook(Hook):
         frame_end = int(cmds.playbackOptions(q=True, max=True))
         abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
         try:
-            self.parent.debug("Executing command: %s" % abc_export_cmd)
+            self.parent.log_debug("Executing command: %s" % abc_export_cmd)
             mel.eval(abc_export_cmd)
         except Exception, e:
             raise TankError("Failed to export Alembic Cache: %s" % e)
