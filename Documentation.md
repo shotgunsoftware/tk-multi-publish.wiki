@@ -78,18 +78,18 @@ It's advised that you back up your current configuration before upgrading to Mul
 To backup your current configuration, just make a copy of the directory:
 
 ```
-/my_project_root/sgtk/config
+/my_project_root/tank/config
 ```
 
 ## Step 2 - Install New Apps
 
-Use the Tank command to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment** in project XYZ, run the following commands:
+Use the tank command to install the new apps.  For example, to install all of the new apps for the **Nuke engine** in the **Shot environment** in project XYZ, run the following commands:
 
 ```
-> sgtk Project XYZ install_app Shot tk-nuke tk-multi-publish
-> sgtk Project XYZ install_app Shot tk-nuke tk-multi-snapshot
-> sgtk Project XYZ install_app Shot tk-nuke tk-multi-workfiles
-> sgtk Project XYZ install_app Shot tk-nuke tk-nuke-writenode
+> tank Project XYZ install_app Shot tk-nuke tk-multi-publish
+> tank Project XYZ install_app Shot tk-nuke tk-multi-snapshot
+> tank Project XYZ install_app Shot tk-nuke tk-multi-workfiles
+> tank Project XYZ install_app Shot tk-nuke tk-nuke-writenode
 ```
 
 Enter any settings that aren't provided as defaults where prompted, typically these will be the templates required by the different apps.
@@ -103,7 +103,7 @@ To update/edit settings:
 1. Open the environment configuration in a text editor.  For the **Shot environment** you would open: 
 
 ```
-/my_project_root/sgtk/config/env/shot.yml
+/my_project_root/tank/config/env/shot.yml
 ```
 
 2. Find the entry for the app in the correct engine.  For example, if you have just installed `tk-multi-publish` into the `tk-nuke` engine then you should look for the entry:
@@ -125,7 +125,7 @@ To support publishing of Shotgun Write Nodes in Nuke, it is necessary to modify 
 
 ```yaml
     secondary_outputs:
-    - description: 'Render output from Tank write nodes'
+    - description: 'Render output from Shotgun write nodes'
       display_group: Renders
       display_name: Nuke Render
       icon: ''
@@ -163,7 +163,7 @@ Finally, you should ensure that the core and all other apps are up-to-date as th
 To do this for the Shot environment you would run the tank update command:
 
 ```
-   > sgtk Project XYZ updates
+   > tank Project XYZ updates
 ```
     
 ## Step 6 - Test!
