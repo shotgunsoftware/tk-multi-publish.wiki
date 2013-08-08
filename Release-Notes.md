@@ -19,11 +19,11 @@ Adjustments to the Photoshop Publish Support.
 Added Photoshop Support. Various Tweaks.
 
 *Details:*
-- Added Photoshop Support in hooks.
-- Updated Autodesk icons to reflect new logos
-- fixed a minor path issue with houdini on windows
-- license updates
-- tweaks to softimage support
+* Added Photoshop Support in hooks.
+* Updated Autodesk icons to reflect new logos
+* fixed a minor path issue with houdini on windows
+* license updates
+* tweaks to softimage support
 
 # v0.3.4
 Tweaked warning messages in default Nuke Hooks
@@ -68,10 +68,10 @@ Fixed various issues stopping Publish app from working with PyQt
 Various bug fixes and minor improvements.
 
 *Details:*
-- Now uses generic tank QT paths, allowing it to work both in pyside and pyqt
-- Better display of task header when the task is provided via the context
-- added additional metadata to command handling
-- added a check in the nuke write node hook to ensure render path is not locked
+* Now uses generic tank QT paths, allowing it to work both in pyside and pyqt
+* Better display of task header when the task is provided via the context
+* added additional metadata to command handling
+* added a check in the nuke write node hook to ensure render path is not locked
 
 # v0.2.1
 Configuration changes - the primary output is no longer stored in a dictionary.
