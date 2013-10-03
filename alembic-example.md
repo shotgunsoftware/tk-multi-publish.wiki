@@ -541,8 +541,9 @@ Using this path, it then uses the Alembic Cache export command `AbcExport` to ex
 ```python      
     frame_start = int(cmds.playbackOptions(q=True, min=True))
     frame_end = int(cmds.playbackOptions(q=True, max=True))
+    abc_publish_path = publish_path.replace("\\", "/")
     abc_export_cmd = ("AbcExport -j \"-fr %d %d -root %s -file %s\"" 
-                        % (frame_start, frame_end, item["name"], publish_path))
+                        % (frame_start, frame_end, item["name"], abc_publish_path))
     try:
         self.parent.log_debug("Executing command: %s" % abc_export_cmd)
         mel.eval(abc_export_cmd)
@@ -694,7 +695,9 @@ class PublishHook(Hook):
         # build and execute the Alembic export command for this item:
         frame_start = int(cmds.playbackOptions(q=True, min=True))
         frame_end = int(cmds.playbackOptions(q=True, max=True))
-        abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], publish_path)
+        # The AbcExport command expects forward slashes!
+        abc_publish_path = publish_path.replace("\\", "/")
+        abc_export_cmd = "AbcExport -j \"-fr %d %d -root %s -file %s\"" % (frame_start, frame_end, item["name"], abc_publish_path)
         try:
             self.parent.log_debug("Executing command: %s" % abc_export_cmd)
             mel.eval(abc_export_cmd)
