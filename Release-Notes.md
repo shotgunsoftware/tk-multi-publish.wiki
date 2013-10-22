@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.3.14
+Fixes for ordering of Secondary outputs
+
+*Details:*
+- Order of outputs in the UI now respects the order of the secondary outputs in the configuration
+- The order of tasks sent to the secondary output hooks now matches the configured order of the secondary outputs
+- Updated default secondary publish hook for Nuke to ensure that renders are published before review versions
+
 # v0.3.13
 Fixed Nuke secondary publish so that it doesn't rely on the order of tasks
 
@@ -93,6 +101,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
