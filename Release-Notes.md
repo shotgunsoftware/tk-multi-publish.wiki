@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.3.15
+Order of Secondary outputs and items in the UI now respects the order from the configuration and scan-scene hook respecively
+
 # v0.3.14
 Fixes for ordering of Secondary outputs
 
@@ -101,6 +104,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
