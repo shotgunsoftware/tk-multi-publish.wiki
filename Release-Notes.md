@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.4.0
+Changes to support Perforce workflow
+- version is now an optional parameter in all templates
+- added primary task parameter to secondary publish hooks
+- added primary and secondary tasks to post publish hook
+
 # v0.3.20
 Updated Perforce implementation (limited release)
 
