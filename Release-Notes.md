@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.4.1
+Various fixes and new features:
+
+*Details:*
+- Added a new setting to allow 'No Task' selection for publishes when the current context doesn't specify a task and the pipeline supports task-less publishes.
+- Added a second per-item progress bar for publishes when there are more than one item being published.
+- Fixed some issues with the progress reporting where the progress bar wasn't behaving correctly.
+- Updated hook to use the latest interface.
+
 # v0.4.0
 Changes to support Perforce workflow
 - version is now an optional parameter in all templates
@@ -140,6 +149,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
