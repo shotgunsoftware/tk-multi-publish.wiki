@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.4.3
+Primary pre-publish errors are now displayed in the UI.
+
+*Details:*
+- Previously, the user was informed that there were errors but the actual errors were never displayed - this has been fixed!
+
 # v0.4.2
 Fixed issue when allow taskless publishes was set to False
 
@@ -155,6 +161,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
