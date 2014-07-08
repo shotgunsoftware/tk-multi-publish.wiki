@@ -30,7 +30,9 @@ For this example, modify the app name and display name to be `tk-multi-publish-a
 
 ```yaml
 tk-multi-publish-alembic-example:
+  allow_taskless_publishes: true
   display_name: Publish Alembic Example
+  expand_single_items: false
   hook_copy_file: default
   hook_post_publish: default
   hook_primary_pre_publish: default
@@ -744,7 +746,9 @@ class PublishHook(Hook):
 This is the complete `tk-multi-publish-alembic-example` configuration in the `Shot_Step` environment.
 ```yaml
 tk-multi-publish-alembic-example:
+  allow_taskless_publishes: true
   display_name: Publish Alembic Example
+  expand_single_items: false
   hook_copy_file: default
   hook_post_publish: default
   hook_primary_pre_publish: default
@@ -784,4 +788,3 @@ Make sure the Alembic Cache items found by your custom scan hook are selected in
 <center>
 <img src='images/ae_success_shotgun.png' class='drop-shadow'>
 </center>
-
