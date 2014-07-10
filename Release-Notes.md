@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.4.4
+fix error in dependency check in Nuke when read nodes have empty filenames
+
+*Details:*
+If read nodes in the current script have their file knob set to `""` by a script, this will return `None` when reading the file knob value back which causes an error when trying to replace the path separator. This fix checks to make sure we have an actual (non-empty) file name before continuing on to try and match it with a template. If the `file_name` is an empty string or `None`, we skip the check and move on error free.
+
 # v0.4.3
 Primary pre-publish errors are now displayed in the UI.
 
@@ -161,6 +167,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
