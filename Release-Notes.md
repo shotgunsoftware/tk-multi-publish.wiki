@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.5.0
+Updated to use the new framework versioning syntax
+
+*Details:*
+
+- This also requires core v0.14.58
+
+
 # v0.4.4
 fix error in dependency check in Nuke when read nodes have empty filenames
 
@@ -167,6 +175,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
