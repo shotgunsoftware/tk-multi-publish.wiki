@@ -4,7 +4,7 @@ bugs we have fixed, features we have added and things that may have changed. If 
 questions about a particular release, don't hesitate to contact our support team!
 
 # v0.6.4
-#23021: 3DS Max Engine w/MaxPlus
+Added support for the new 3DS Max Engine supporting MaxPlus and Max version 2015.
 
 # v0.6.3
 Improvements to the default Mari publish hooks
