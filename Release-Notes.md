@@ -3,6 +3,13 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.6.5
+Updated Nuke secondary publish hook to use new colorspace friendly method when creating movies for review
+
+*Details:*
+
+- Previously, the colorspace was not being passed through from the Write node so if it was set to a non-default value, the rendered movie would be wrong.
+
 # v0.6.4
 Added support for the new 3DS Max Engine supporting MaxPlus and Max version 2015.
 
