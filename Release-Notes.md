@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.6.8
+Fix to unicode strings causing Houdini operations to fail.
+
 # v0.6.7
 Added handling for edge-case crash when publishing channels from Mari
 
@@ -230,6 +233,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
