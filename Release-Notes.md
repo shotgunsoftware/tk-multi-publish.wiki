@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.6.9
+throw exception if sending to Screening Room while in proxy mode and misc cleanup
+
+*Details:*
+
+Publishing proxy renders is not supported, this adds additional checks to ensure nothing slips by while in proxy mode in Nuke
+removed incorrectly named hook files for 3dsmaxplus engine
+fixed missing import
+
+
 # v0.6.8
 Fix to unicode strings causing Houdini operations to fail.
 
@@ -233,6 +243,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
