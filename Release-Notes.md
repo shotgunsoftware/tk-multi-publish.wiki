@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.6.10
+Minor fix for a publish item UI error in 3ds Max 2014
+
 # v0.6.9
 throw exception if sending to Screening Room while in proxy mode and misc cleanup
 
@@ -243,6 +246,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
