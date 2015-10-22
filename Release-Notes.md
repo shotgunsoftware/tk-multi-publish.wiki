@@ -3,6 +3,13 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.7.0
+Merges Hiero hook operations into Nuke hooks.
+
+*Details:*
+
+Changes necessary to allow the tk-nuke engine to work within the Hiero mode of Nuke 9.0+.
+
 # v0.6.10
 Minor fix for a publish item UI error in 3ds Max 2014
 
