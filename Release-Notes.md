@@ -3,6 +3,21 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.7.4
+
+Adds user_data argument to hooks for sharing a dict of data between them.
+
+*Details:*
+
+The user_data dict is passed to all hooks when they are executed. This
+dict is shared across all hook executions and, as such, can be used to
+store data in within a hook that can then be accessed from subsequently
+run hooks. Because this is a new argument being passed to each of the
+hooks, it's possible that custom hooks will need to be updated to accept
+the additional argument. That being said, tk-multi-publish hooks are
+all setup to accept **kwargs out of the box, so unless that has been
+explicitly removed from a custom hook there will not be any problems.
+
 # v0.7.3
 **2015-Oct-29**
 
