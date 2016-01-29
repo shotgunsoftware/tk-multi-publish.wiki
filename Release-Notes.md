@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.8.5
+**2016-Jan-29**
+
+QA fixes for houdini publish hooks on Windows
+
 # v0.8.4
 **2016-Jan-22**
 
@@ -297,6 +302,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
