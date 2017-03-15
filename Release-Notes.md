@@ -3,9 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
-# v0.10.1
+# v0.10.2
+**2017-Mar-14**
 
-Strips png file profiles. This silences a libpng error from Qt on icon load.
+Removes problematic profiles from png files used as icons.
+
+*Details:*
+
+This will silence libpng warnings from Qt when the png files are loaded as pixmaps. This is a second attempt as this profile stripping, and uses ImageMagick's "mogrify" command to achieve the desired result, which maintains color consistency.
 
 # v0.10.0
 **2017-Jan-30**
