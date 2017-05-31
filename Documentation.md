@@ -1,3 +1,5 @@
+This document describes functionality only available if you have taken control over a Toolkit configuration. Please refer to the [Shotgun Integrations User Guide](https://support.shotgunsoftware.com/hc/en-us/articles/115000068574-Integrations-User-Guide#The%20Publisher) for details.
+
 The main interface is split into three key sections:
 
 <center>
