@@ -3,6 +3,17 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.10.6
+**2017-Aug-16**
+
+Errors when pre-generating thumbnails are now caught and do not prevent publishing anymore. 
+
+*Details*
+
+Errors can happen when pre-generating thumbnails, e.g. when trying to create a thumbnail from a huge image in Photoshop. However, users can always add a thumbnail with either the _screen shot_ button, or by providing
+their own image. This fix considers pre-generated thumbnails as a "nice to have" feature, and allow publishing to
+keep going, even if thumbnail pre-generation fails.
+
 # v0.10.5
 **2017-Aug-09**
 
@@ -380,7 +391,6 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
-
 
 
 
