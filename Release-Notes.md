@@ -3,16 +3,18 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
-# v0.10.6
-**2017-Aug-16**
+# v0.10.7
+**2017-Aug-23**
 
-Errors when pre-generating thumbnails are now caught and do not prevent publishing anymore. 
+Optional thumbnails and fixes for Photoshop CC jpeg exports.
 
 *Details*
 
-Errors can happen when pre-generating thumbnails, e.g. when trying to create a thumbnail from a huge image in Photoshop. However, users can always add a thumbnail with either the _screen shot_ button, or by providing
-their own image. This fix considers pre-generated thumbnails as a "nice to have" feature, and allow publishing to
-keep going, even if thumbnail pre-generation fails.
+* Errors when pre-generating thumbnails are now caught and do not prevent publishing anymore. 
+  * Errors can happen when pre-generating thumbnails, e.g. when trying to create a thumbnail from a huge image in Photoshop. However, users can always add a thumbnail with the _screen shot_ button. This fix considers pre-generated thumbnails as a "nice to have" feature, and allow publishing to keep going, even if thumbnail pre-generation fails.
+* Photoshop CC publish hooks now leverages `export_as_jpeg` and `generate_thumbnail` methods from [tk-photoshopcc](https://github.com/shotgunsoftware/tk-photoshopcc) engine for thumbnail generation and Version publishing, if these methods are available in the installed [tk-photoshopcc](https://github.com/shotgunsoftware/tk-photoshopcc) engine.
+* Using these methods in Photoshop CC fixes some problems when generating jpeg thumbnails or jpeg images used when creating Versions in Shotgun, which could prevent a publish to complete.
+* Furthermore, in Photoshop CC, errors when creating a Version in Shotgun do not prevent a publish to complete anymore.
 
 # v0.10.5
 **2017-Aug-09**
@@ -391,7 +393,6 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
-
 
 
 
