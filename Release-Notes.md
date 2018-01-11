@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team! 
 
+# v0.10.10
+**2018-Jan-11**
+
+Uses better technique for retrieving the active doc path
+
 # v0.10.9
 **2017-Dec-06**
 
@@ -403,6 +408,8 @@ First non-preview release to the Tank Store.
 
 # v0.1.7
 Initial Release to the Tank Store.
+
+
 
 
 
