@@ -6,7 +6,7 @@ questions about a particular release, don't hesitate to contact our support team
 # v0.10.11
 **2018-Feb-02**
 
-Improve error reporting on publish with bad template
+Improve error reporting on publish operation with a bad or missing template
 
 # v0.10.10
 **2018-Jan-11**
